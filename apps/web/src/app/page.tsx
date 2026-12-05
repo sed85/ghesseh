@@ -1,0 +1,332 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Headphones,
+  MessageCircle,
+  Play,
+  Send,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
+import { usePrototype } from '@/context/PrototypeContext';
+import { ProductCard } from '@/components/ProductCard';
+import { MOCK_FUTURE_TEASERS } from '@/lib/mockData';
+import { formatDurationClock, toPersianDigits } from '@/lib/format';
+import { withBasePath } from '@/lib/serverConfig';
+
+const HERO_SLIDES = [
+  {
+    badge: 'قصه‌های صوتی اصیل برای خواب آرام و تخیل کودک',
+    title: 'دنیای امن قصه‌های صوتی برای کودک، خیال راحت برای والدین',
+    desc: 'مجموعه‌های قصه صوتی با روایت گرم، بدون تبلیغات و بدون لینک دانلود؛ آماده پخش در گوشی، تبلت و ماشین.',
+    ctaLabel: 'مشاهده فروشگاه قصه‌ها',
+    ctaHref: '/shop',
+    image: withBasePath('/images/cover-forest.png'),
+  },
+  {
+    badge: 'فضای کودک بدون قیمت و دکمه خرید',
+    title: 'فضای امن کودکانه با قفل خروج والدین',
+    desc: 'در حالت کودک فقط قصه‌های خریداری‌شده با کاورهای بزرگ و رنگ‌های شاد نمایش داده می‌شوند تا کودک بدون نگرانی گوش دهد.',
+    ctaLabel: 'ورود به فضای کودک',
+    ctaHref: '/kids',
+    image: withBasePath('/images/cover-pomegranate.png'),
+  },
+  {
+    badge: 'خرید آسان با کارت‌به‌کارت و پشتیبانی ایتا',
+    title: 'پشتیبانی مستقیم برای شرکت‌کنندگان دوره‌های حضوری',
+    desc: 'اگر از طریق کانال ایتا یا تلگرام خرید کرده‌اید، تنها با شماره موبایل خود وارد شوید و بلافاصله به قصه‌ها دسترسی بگیرید.',
+    ctaLabel: 'ورود و فعال‌سازی حساب',
+    ctaHref: '/auth',
+    image: withBasePath('/images/cover-lantern.png'),
+  },
+];
+
+export default function HomePage() {
+  const { role, products, ownedProductIds, progressMap, playEpisode, bankSettings } = usePrototype();
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  const slide = HERO_SLIDES[slideIdx];
+  const paidPacks = products.filter((p) => !p.isFree);
+  const freeStories = products.filter((p) => p.isFree);
+
+  // Build continue listening items for authenticated users
+  const continueItems =
+    role === 'guest'
+      ? []
+      : Object.values(progressMap)
+          .filter((item) => ownedProductIds.includes(item.productId) && !item.completed)
+          .map((item) => {
+            const product = products.find((p) => p.id === item.productId);
+            const episode = product?.episodes.find((e) => e.id === item.episodeId);
+            return product && episode ? { item, product, episode } : null;
+          })
+          .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  return (
+    <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-6 sm:py-8">
+      {/* Hero Banner Carousel (Max 3 slides per spec) */}
+      <section className="animate-fade-up relative overflow-hidden rounded-[28px] border border-[#E7DCCB] bg-gradient-to-bl from-[#1F5C4A] via-[#1C5242] to-[#143D31] p-6 text-[#FBF6EE] shadow-lg sm:p-10">
+        <div className="grid items-center gap-8 md:grid-cols-12">
+          <div className="space-y-4 md:col-span-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-[#FCE8C2] backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#E8A33D]" />
+              <span>{slide.badge}</span>
+            </span>
+
+            <h1 className="font-story text-3xl leading-snug text-white sm:text-4xl lg:text-[42px]">
+              {slide.title}
+            </h1>
+            <p className="max-w-xl text-sm leading-7 text-white/85 sm:text-base">{slide.desc}</p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href={slide.ctaHref}
+                className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl bg-[#E8A33D] px-6 py-3 text-base font-extrabold text-[#2B2420] shadow-md transition hover:bg-[#f0ae4a]"
+              >
+                <span>{slide.ctaLabel}</span>
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/p/sound-of-rain-kind-frog"
+                className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                <span>شنیدن قصه رایگان</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative flex justify-center md:col-span-5">
+            <div className="relative h-60 w-60 overflow-hidden rounded-3xl border-4 border-[#E8A33D]/60 bg-[#FBF6EE] shadow-2xl sm:h-72 sm:w-72">
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="h-full w-full object-cover transition-all duration-500"
+              />
+            </div>
+            <div className="animate-float-gentle absolute -bottom-3 -right-1 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#E8A33D] bg-[#FBF6EE] shadow-lg sm:right-2">
+              <img src={withBasePath('/images/narrator-owl.png')} alt="راوی قصه" className="h-full w-full object-cover" />
+            </div>
+          </div>
+        </div>
+
+        {/* Slide controls */}
+        <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+          <div className="flex items-center gap-2">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.title}
+                type="button"
+                aria-label={`اسلاید ${toPersianDigits(idx + 1)}`}
+                onClick={() => setSlideIdx(idx)}
+                className={`h-2.5 rounded-full transition-all ${
+                  idx === slideIdx ? 'w-8 bg-[#E8A33D]' : 'w-2.5 bg-white/35 hover:bg-white/60'
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="اسلاید قبلی"
+              onClick={() => setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="اسلاید بعدی"
+              onClick={() => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Continue Listening Row */}
+      {continueItems.length > 0 ? (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-story text-2xl text-[#1F5C4A]">ادامه گوش دادن</h2>
+            <Link href="/library" className="text-sm font-bold text-[#1F5C4A] hover:underline">
+              همه قصه‌های من
+            </Link>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {continueItems.map(({ item, product, episode }) => {
+              const pct = Math.min(100, Math.round((item.positionSec / episode.durationSec) * 100));
+              return (
+                <div
+                  key={episode.id}
+                  className="flex items-center gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-3.5 shadow-sm transition hover:shadow-md"
+                >
+                  <img
+                    src={product.coverUrl}
+                    alt={product.title}
+                    className="h-20 w-20 shrink-0 rounded-2xl object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <span className="text-xs font-bold text-[#E8A33D]">{product.title}</span>
+                    <h3 className="truncate text-base font-bold text-[#2B2420]">{episode.title}</h3>
+                    <div className="mt-2 flex items-center gap-2">
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#F4EBDD]">
+                        <div className="h-full rounded-full bg-[#1F5C4A]" style={{ width: `${pct}%` }} />
+                      </div>
+                      <span className="text-xs font-medium text-[#6C5E56]">
+                        {formatDurationClock(item.positionSec)}
+                      </span>
+                    </div>
+                  </div>
+                  <Link
+                    href={`/play/${episode.id}`}
+                    onClick={() => playEpisode(episode.id)}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1F5C4A] text-white shadow-sm transition hover:bg-[#164437]"
+                    aria-label={`ادامه پخش ${episode.title}`}
+                  >
+                    <Play className="h-5 w-5 fill-current" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Story Packs Grid */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">پک‌های قصه صوتی</h2>
+            <p className="mt-1 text-sm text-[#6C5E56]">
+              هر پک شامل چندین قسمت داستان صوتی با پیش‌نمایش رایگان ۳۰ ثانیه‌ای است
+            </p>
+          </div>
+          <Link
+            href="/shop"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-2xl border border-[#E7DCCB] bg-[#FFFDF9] px-4 py-2 text-sm font-bold text-[#1F5C4A] transition hover:bg-[#F4EBDD]"
+          >
+            <span>همه محصولات</span>
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {paidPacks.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Free Story Row */}
+      {freeStories.length > 0 ? (
+        <section className="space-y-4">
+          <h2 className="font-story text-2xl text-[#1F5C4A]">قصه رایگان برای شروع</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {freeStories.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Future Courses / Books Teaser (Phase 4 Preview Only) */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="font-story text-2xl text-[#2B2420]">دوره‌ها و کتاب‌های در راه</h2>
+            <p className="mt-1 text-sm text-[#6C5E56]">
+              بخش‌های آتی پلتفرم در فازهای بعدی برای خانواده‌ها فعال خواهند شد
+            </p>
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {MOCK_FUTURE_TEASERS.map((teaser) => (
+            <div
+              key={teaser.id}
+              className="flex items-center gap-4 rounded-3xl border border-dashed border-[#D6C7B2] bg-[#FFFDF9]/80 p-4"
+            >
+              <img
+                src={teaser.coverUrl}
+                alt={teaser.title}
+                className="h-20 w-20 shrink-0 rounded-2xl object-cover opacity-90"
+              />
+              <div className="min-w-0 flex-1">
+                <span className="inline-block rounded-full bg-[#FDF2DD] px-2.5 py-0.5 text-xs font-bold text-[#8E5608]">
+                  {teaser.badge}
+                </span>
+                <h3 className="mt-1.5 text-base font-bold text-[#2B2420]">{teaser.title}</h3>
+                <p className="mt-1 text-xs leading-6 text-[#6C5E56]">{teaser.subtitle}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Creator Bio & Messenger Channels */}
+      <section className="rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-6 shadow-sm sm:p-8">
+        <div className="grid items-center gap-6 md:grid-cols-12">
+          <div className="flex items-center gap-4 md:col-span-7">
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-3xl border-2 border-[#E7DCCB] bg-[#FBF6EE]">
+              <img
+                src={withBasePath('/images/narrator-owl.png')}
+                alt="معرفی مؤسسه آوای قصه"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div>
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1F5C4A]">
+                <ShieldCheck className="h-4 w-4" />
+                <span>همراه خانواده‌های دوره‌های حضوری و آنلاین</span>
+              </span>
+              <h2 className="font-story mt-1 text-2xl text-[#2B2420]">
+                چرا خانواده‌ها «آوای قصه» را انتخاب می‌کنند؟
+              </h2>
+              <p className="mt-1.5 text-sm leading-7 text-[#6C5E56]">
+                تمامی قصه‌ها زیر نظر مربیان کودک تولید شده، با میزبانی داخلی و پخش رمزگذاری‌شده ارائه
+                می‌شوند تا حتی در شرایط محدودیت اینترنت بین‌الملل همیشه در دسترس باشند.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-3 md:col-span-5">
+            <a
+              href={bankSettings.eitaaUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl bg-[#E8A33D] px-5 py-2.5 text-sm font-bold text-[#2B2420] shadow-sm transition hover:bg-[#d8942e]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>کانال ایتا</span>
+            </a>
+            <a
+              href={bankSettings.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] px-5 py-2.5 text-sm font-bold text-[#1F5C4A] transition hover:bg-[#F4EBDD]"
+            >
+              <Send className="h-4 w-4" />
+              <span>کانال تلگرام</span>
+            </a>
+            <Link
+              href="/shop"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl bg-[#1F5C4A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#164437]"
+            >
+              <Headphones className="h-4 w-4" />
+              <span>شروع انتخاب قصه</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

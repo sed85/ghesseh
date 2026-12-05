@@ -1,0 +1,321 @@
+'use client';
+
+import { useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Headphones,
+  Lock,
+  Play,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+} from 'lucide-react';
+import { usePrototype } from '@/context/PrototypeContext';
+import { EmptyStateCard } from '@/components/PageStateViews';
+import {
+  formatDurationClock,
+  formatDurationHuman,
+  formatToman,
+  toPersianDigits,
+} from '@/lib/format';
+
+export default function ProductDetailsPage() {
+  const params = useParams<{ slug: string }>();
+  const router = useRouter();
+  const {
+    products,
+    role,
+    hasAccessToProduct,
+    playEpisode,
+    createOrder,
+    showToast,
+  } = usePrototype();
+
+  const product = products.find((p) => p.slug === params.slug);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
+
+  if (!product) {
+    return (
+      <div className="mx-auto max-w-[1200px] px-4 py-12">
+        <EmptyStateCard
+          title="محصول موردنظر پیدا نشد"
+          description="ممکن است آدرس محصول تغییر کرده باشد. می‌توانید تمام قصه‌ها را در فروشگاه ببینید."
+          ctaLabel="بازگشت به فروشگاه"
+          ctaHref="/shop"
+        />
+      </div>
+    );
+  }
+
+  const owned = hasAccessToProduct(product.id);
+  const totalSec = product.episodes.reduce((sum, ep) => sum + ep.durationSec, 0);
+  const previewEpisode = product.episodes.find((ep) => ep.isPreview) ?? product.episodes[0];
+  const activeImage = product.galleryUrls[selectedImageIdx] ?? product.coverUrl;
+
+  const handleBuy = () => {
+    if (role === 'guest') {
+      showToast('برای ثبت سفارش ابتدا با شماره موبایل وارد شوید.', 'info');
+      router.push('/auth');
+      return;
+    }
+    const order = createOrder(product.id);
+    if (order) {
+      router.push(`/checkout/${order.id}`);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-[1200px] space-y-8 px-4 py-6 sm:py-8">
+      <div>
+        <Link
+          href="/shop"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1F5C4A] hover:underline"
+        >
+          <ArrowRight className="h-4 w-4" />
+          <span>بازگشت به فروشگاه</span>
+        </Link>
+      </div>
+
+      {/* Top Product Overview */}
+      <section className="grid gap-8 rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm sm:p-8 lg:grid-cols-12">
+        {/* 4-Image Gallery */}
+        <div className="space-y-3 lg:col-span-5">
+          <div className="aspect-square overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#F4EBDD]">
+            <img
+              src={activeImage}
+              alt={product.title}
+              className="h-full w-full object-cover transition duration-300"
+            />
+          </div>
+          <div className="grid grid-cols-4 gap-2.5">
+            {product.galleryUrls.slice(0, 4).map((url, idx) => (
+              <button
+                key={`${url}-${idx}`}
+                type="button"
+                onClick={() => setSelectedImageIdx(idx)}
+                className={`aspect-square overflow-hidden rounded-2xl border-2 transition ${
+                  idx === selectedImageIdx
+                    ? 'border-[#1F5C4A] ring-2 ring-[#E8A33D]/50'
+                    : 'border-transparent opacity-75 hover:opacity-100'
+                }`}
+              >
+                <img src={url} alt={`تصویر ${toPersianDigits(idx + 1)}`} className="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Info & Main Purchase/Play CTA */}
+        <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#E5F0EC] px-3 py-1 text-xs font-bold text-[#1F5C4A]">
+                رده سنی {toPersianDigits(product.ageFrom)} تا {toPersianDigits(product.ageTo)} سال
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F4EBDD] px-3 py-1 text-xs font-bold text-[#2B2420]">
+                <Headphones className="h-3.5 w-3.5 text-[#1F5C4A]" />
+                {toPersianDigits(product.episodes.length)} قصه
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F4EBDD] px-3 py-1 text-xs font-bold text-[#2B2420]">
+                <Clock className="h-3.5 w-3.5 text-[#E8A33D]" />
+                {formatDurationHuman(totalSec)}
+              </span>
+              {owned ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>در کتابخانه شما فعال است</span>
+                </span>
+              ) : null}
+            </div>
+
+            <h1 className="font-story text-3xl text-[#2B2420] sm:text-4xl">{product.title}</h1>
+            <p className="text-base font-medium text-[#1F5C4A]">{product.subtitle}</p>
+            <p className="text-sm leading-8 text-[#6C5E56] sm:text-base">{product.description}</p>
+
+            <div className="flex flex-wrap gap-2">
+              {product.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-xl border border-[#E7DCCB] bg-[#FBF6EE] px-3 py-1 text-xs font-medium text-[#6C5E56]"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4 rounded-3xl border border-[#E7DCCB] bg-[#FBF6EE] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-bold text-[#6C5E56]">
+                  {product.isFree ? 'هدیه رایگان' : owned ? 'وضعیت دسترسی' : 'قیمت پک کامل (دسترسی دائمی)'}
+                </div>
+                <div className="mt-1 flex items-baseline gap-2.5">
+                  <span className="text-2xl font-extrabold text-[#1F5C4A]">
+                    {owned && !product.isFree ? 'خریداری شده' : formatToman(product.priceRial)}
+                  </span>
+                  {product.compareAtPriceRial && !product.isFree && !owned ? (
+                    <span className="text-sm text-[#6C5E56] line-through">
+                      {formatToman(product.compareAtPriceRial)}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                {owned ? (
+                  <Link
+                    href={`/play/${product.episodes[0].id}`}
+                    onClick={() => playEpisode(product.episodes[0].id)}
+                    className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl bg-[#1F5C4A] px-7 py-3 text-base font-extrabold text-white shadow-md transition hover:bg-[#164437]"
+                  >
+                    <Play className="h-5 w-5 fill-current" />
+                    <span>شروع گوش دادن</span>
+                  </Link>
+                ) : product.isFree ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (role === 'guest') {
+                        showToast('برای پخش کامل قصه رایگان وارد حساب شوید یا پیش‌نمایش را بشنوید.', 'info');
+                        router.push('/auth');
+                      } else {
+                        playEpisode(product.episodes[0].id);
+                        router.push(`/play/${product.episodes[0].id}`);
+                      }
+                    }}
+                    className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl bg-[#1F5C4A] px-7 py-3 text-base font-extrabold text-white shadow-md transition hover:bg-[#164437]"
+                  >
+                    <Sparkles className="h-5 w-5" />
+                    <span>دریافت و پخش رایگان</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleBuy}
+                    className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl bg-[#E8A33D] px-7 py-3 text-base font-extrabold text-[#2B2420] shadow-md transition hover:bg-[#d8942e]"
+                  >
+                    <ShoppingBag className="h-5 w-5" />
+                    <span>خرید پک قصه</span>
+                  </button>
+                )}
+
+                {previewEpisode && !owned ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playEpisode(previewEpisode.id, { previewOnly: true });
+                      showToast('پخش پیش‌نمایش ۳۰ ثانیه‌ای آغاز شد.', 'info');
+                    }}
+                    className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl border border-[#1F5C4A]/30 bg-[#FFFDF9] px-5 py-3 text-sm font-bold text-[#1F5C4A] transition hover:bg-[#E5F0EC]"
+                  >
+                    <Play className="h-4 w-4" />
+                    <span>پیش‌نمایش ۳۰ ثانیه‌ای</span>
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 border-t border-[#E7DCCB] pt-3 text-xs text-[#6C5E56]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#1F5C4A]" />
+              <span>
+                پرداخت کارت‌به‌کارت با تأیید سریع ادمین • پخش امن رمزگذاری‌شده داخل اپلیکیشن (بدون لینک دانلود عمومی)
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Episode List */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="font-story text-2xl text-[#1F5C4A]">
+            فهرست قسمت‌های پک ({toPersianDigits(product.episodes.length)} قصه)
+          </h2>
+        </div>
+
+        <div className="space-y-3">
+          {product.episodes.map((ep) => {
+            const canPlayFull = owned;
+            const canPreview = !owned && ep.isPreview;
+
+            return (
+              <div
+                key={ep.id}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 shadow-sm transition hover:border-[#1F5C4A]/40"
+              >
+                <div className="flex min-w-0 flex-1 items-center gap-3.5">
+                  <div
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-base font-extrabold ${
+                      canPlayFull || canPreview
+                        ? 'bg-[#E5F0EC] text-[#1F5C4A]'
+                        : 'bg-[#F4EBDD] text-[#6C5E56]'
+                    }`}
+                  >
+                    {canPlayFull || canPreview ? (
+                      toPersianDigits(ep.sortOrder)
+                    ) : (
+                      <Lock className="h-5 w-5" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-bold text-[#2B2420]">{ep.title}</h3>
+                      {ep.isPreview && !owned ? (
+                        <span className="rounded-full bg-[#FDF2DD] px-2.5 py-0.5 text-xs font-bold text-[#8E5608]">
+                          پیش‌نمایش رایگان
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-0.5 text-xs leading-6 text-[#6C5E56]">
+                      {ep.summary} • راوی: {ep.narrator}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-bold text-[#6C5E56]">
+                    {formatDurationClock(ep.durationSec)}
+                  </span>
+
+                  {canPlayFull ? (
+                    <Link
+                      href={`/play/${ep.id}`}
+                      onClick={() => playEpisode(ep.id)}
+                      className="inline-flex min-h-[48px] items-center gap-1.5 rounded-2xl bg-[#1F5C4A] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#164437]"
+                    >
+                      <Play className="h-4 w-4 fill-current" />
+                      <span>پخش</span>
+                    </Link>
+                  ) : canPreview ? (
+                    <button
+                      type="button"
+                      onClick={() => playEpisode(ep.id, { previewOnly: true })}
+                      className="inline-flex min-h-[48px] items-center gap-1.5 rounded-2xl bg-[#E8A33D] px-4 py-2 text-sm font-bold text-[#2B2420] transition hover:bg-[#d8942e]"
+                    >
+                      <Play className="h-4 w-4 fill-current" />
+                      <span>پخش ۳۰ ثانیه</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleBuy}
+                      className="inline-flex min-h-[48px] items-center gap-1.5 rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] px-4 py-2 text-sm font-bold text-[#6C5E56] transition hover:border-[#E8A33D] hover:text-[#2B2420]"
+                    >
+                      <Lock className="h-4 w-4" />
+                      <span>قفل — خرید پک</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

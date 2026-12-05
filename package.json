@@ -1,0 +1,11 @@
+{
+  "name": "ghesseh-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @ghesseh/web dev",
+    "build:web": "pnpm --filter @ghesseh/web build",
+    "start:web": "pnpm --filter @ghesseh/web start",
+    "lint:web": "pnpm --filter @ghesseh/web lint"
+  }
+}

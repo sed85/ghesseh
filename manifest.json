@@ -1,0 +1,29 @@
+{
+  "project": "Ghesseh — Stories, Courses and Content",
+  "language": "fa-IR",
+  "version": "0.1.0-docs",
+  "created": "2026-12-05",
+  "implementation_code_included": false,
+  "mvp_phases": [
+    1,
+    2,
+    3
+  ],
+  "read_order": [
+    "README.md",
+    "PROJECT_MASTER.md",
+    "REQUIREMENTS.md",
+    "ROADMAP.md",
+    "ARCHITECTURE.md",
+    "DATA_AND_API.md",
+    "UX_UI.md",
+    "SECURITY_AND_MEDIA.md",
+    "ACCEPTANCE_AND_TESTS.md",
+    "DECISIONS.md",
+    "OPEN_QUESTIONS.md",
+    "ANTIGRAVITY_BRIEF.md",
+    "AI_CONTEXT.md",
+    "CHANGELOG.md"
+  ],
+  "source": "سند نیازمندیهای اپ و سایت فروش قصه، دوره و محتوا.docx"
+}
