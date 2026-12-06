@@ -324,11 +324,11 @@ export const MOCK_PRODUCTS: Product[] = ([
     slug: 'sound-of-rain-kind-frog',
     type: 'single_audio',
     title: 'آوای باران و قورباغه مهربان',
-    subtitle: 'قصه تکی رایگان برای آشنایی با دنیای قصه‌های صوتی',
+    subtitle: 'قصه تکی کودکانه (پولی پیش‌فرض؛ قابل رایگان‌سازی توسط ادمین)',
     summary:
       'قورباغه سبز کوچولو چتر برگ زردش را باز می‌کند و با دوستانش زیر باران بهاری آواز شادی می‌خواند.',
     description:
-      'این قصه هدیه خوش‌آمدگویی ما به خانواده‌های عزیز است تا کیفیت صدا، روایت آرام و فضای امن اپ را پیش از خرید تجربه کنند.',
+      'این قصه تک‌قسمتی به‌صورت پیش‌فرض پولی است و ادمین می‌تواند هر زمان از پنل مدیریت، آن یا هر قصه دیگری را برای کمپین‌های جذب کاربر رایگان کند.',
     coverUrl: '/images/cover-rain.png',
     galleryUrls: [
       '/images/cover-rain.png',
@@ -338,11 +338,11 @@ export const MOCK_PRODUCTS: Product[] = ([
     ],
     ageFrom: 3,
     ageTo: 7,
-    priceRial: 0,
-    isFree: true,
+    priceRial: 1_800_000, // 180,000 Toman (Paid by default unless Admin marks free)
+    isFree: false,
     status: 'published',
     sortOrder: 6,
-    tags: ['رایگان', 'هدیه', 'بهار'],
+    tags: ['تک‌قصه', 'کودکانه', 'بهار'],
     kidsCardColor: 'lemon',
     episodes: [
       {
@@ -351,8 +351,8 @@ export const MOCK_PRODUCTS: Product[] = ([
         title: 'چتر برگ زرد در باران بهاری',
         sortOrder: 1,
         durationSec: 450,
-        isPreview: true,
-        summary: 'قصه کامل رایگان قورباغه مهربان و قطره باران.',
+        isPreview: false,
+        summary: 'قصه کامل قورباغه مهربان و قطره باران.',
         narrator: 'خاله بهاره',
         melodySeed: 2,
       },
@@ -426,7 +426,7 @@ export const INITIAL_SESSIONS: UserSession[] = [
   },
 ];
 
-export const INITIAL_OWNED_PRODUCT_IDS = ['prod-forest', 'prod-lullaby', 'prod-rain-free'];
+export const INITIAL_OWNED_PRODUCT_IDS = ['prod-forest'];
 
 export const INITIAL_PROGRESS: Record<string, ListeningProgressItem> = {
   'ep-forest-2': {
@@ -444,14 +444,6 @@ export const INITIAL_PROGRESS: Record<string, ListeningProgressItem> = {
     listenedSec: 520,
     completed: true,
     updatedAt: '2026-12-04T20:10:00Z',
-  },
-  'ep-lullaby-1': {
-    episodeId: 'ep-lullaby-1',
-    productId: 'prod-lullaby',
-    positionSec: 210,
-    listenedSec: 210,
-    completed: false,
-    updatedAt: '2026-12-04T21:40:00Z',
   },
 };
 

@@ -58,6 +58,7 @@ export default function AdminDashboardPage() {
     refundOrder,
     grantManualAccess,
     revokeManualAccess,
+    toggleProductFree,
     ownedProductIds,
     showToast,
   } = usePrototype();
@@ -686,15 +687,39 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center gap-3">
                   <img src={p.coverUrl} alt={p.title} className="h-14 w-14 rounded-xl object-cover" />
                   <div>
-                    <div className="text-sm font-extrabold text-[#2B2420]">{p.title}</div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-extrabold text-[#2B2420]">{p.title}</span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          p.isFree
+                            ? 'bg-emerald-100 text-emerald-900'
+                            : 'bg-[#FDF2DD] text-[#8E5608]'
+                        }`}
+                      >
+                        {p.isFree ? 'رایگان توسط ادمین' : 'پولی (پیش‌فرض)'}
+                      </span>
+                    </div>
                     <div className="text-xs text-[#6C5E56]">
                       {toPersianDigits(p.episodes.length)} قسمت • {formatToman(p.priceRial)}
                     </div>
                   </div>
                 </div>
-                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">
-                  HLS AES-128 (96 / 128 kbps) آماده
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleProductFree(p.id)}
+                    className={`min-h-[40px] rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                      p.isFree
+                        ? 'border border-[#E7DCCB] bg-[#FFFDF9] text-[#8E5608] hover:bg-[#FDF2DD]'
+                        : 'bg-[#1F5C4A] text-white hover:bg-[#164437]'
+                    }`}
+                  >
+                    {p.isFree ? 'تبدیل به پولی' : 'رایگان کن (توسط ادمین)'}
+                  </button>
+                  <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">
+                    HLS AES-128 (96 / 128 kbps) آماده
+                  </span>
+                </div>
               </div>
             ))}
           </div>

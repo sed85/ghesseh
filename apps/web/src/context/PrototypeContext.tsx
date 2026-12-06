@@ -90,6 +90,7 @@ interface PrototypeContextValue {
   refundOrder: (orderId: string) => void;
   grantManualAccess: (payload: { mobile: string; productId: string; amountRial: number; note?: string }) => Order;
   revokeManualAccess: (productId: string, reason: string) => void;
+  toggleProductFree: (productId: string) => void;
   loginMockAs: (role: Role, mobile?: string, name?: string) => void;
   resetDemoData: () => void;
   toasts: ToastMessage[];
@@ -104,7 +105,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserProfile>(INITIAL_USER);
   const [activeChildId, setActiveChildId] = useState<string>(INITIAL_USER.childProfiles[0]?.id ?? '');
   const [sessions, setSessions] = useState<UserSession[]>(INITIAL_SESSIONS);
-  const [products] = useState<Product[]>(MOCK_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(MOCK_PRODUCTS);
   const [ownedProductIds, setOwnedProductIds] = useState<string[]>(INITIAL_OWNED_PRODUCT_IDS);
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
   const [discounts] = useState<DiscountCode[]>(MOCK_DISCOUNTS);
@@ -727,6 +728,44 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
     [appendAudit, products, role, showToast],
   );
 
+  const toggleProductFree = useCallback(
+    (productId: string) => {
+      const target = products.find((p) => p.id === productId);
+      if (!target) return;
+      const nextFree = !target.isFree;
+      const basePrice = MOCK_PRODUCTS.find((p) => p.id === productId)?.priceRial || 2_500_000;
+
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId
+            ? {
+                ...p,
+                isFree: nextFree,
+                priceRial: nextFree ? 0 : basePrice,
+              }
+            : p,
+        ),
+      );
+      appendAudit({
+        actorName: 'مدیر کل (استاد رئیسی)',
+        actorRole: 'owner',
+        action: nextFree ? 'PRODUCT_SET_FREE' : 'PRODUCT_SET_PAID',
+        targetType: 'Product',
+        targetLabel: target.title,
+        details: nextFree
+          ? `رایگان‌سازی محصول «${target.title}» توسط مدیر کل`
+          : `بازگردانی محصول «${target.title}» به حالت پولی`,
+      });
+      showToast(
+        nextFree
+          ? `«${target.title}» توسط ادمین رایگان شد.`
+          : `«${target.title}» به حالت پولی بازگشت.`,
+        'success',
+      );
+    },
+    [appendAudit, products, showToast],
+  );
+
   const updateBankSettings = useCallback(
     (patch: Partial<BankSettings>) => {
       setBankSettings((prev) => ({ ...prev, ...patch }));
@@ -749,6 +788,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
     setUser(INITIAL_USER);
     setActiveChildId(INITIAL_USER.childProfiles[0]?.id ?? '');
     setSessions(INITIAL_SESSIONS);
+    setProducts(MOCK_PRODUCTS);
     setOwnedProductIds(INITIAL_OWNED_PRODUCT_IDS);
     setOrders(INITIAL_ORDERS);
     setBankSettings(INITIAL_BANK_SETTINGS);
@@ -794,6 +834,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       refundOrder,
       grantManualAccess,
       revokeManualAccess,
+      toggleProductFree,
       loginMockAs,
       resetDemoData,
       toasts,
@@ -824,6 +865,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       rejectOrder,
       resetDemoData,
       revokeManualAccess,
+      toggleProductFree,
       revokeSession,
       role,
       seekBy,

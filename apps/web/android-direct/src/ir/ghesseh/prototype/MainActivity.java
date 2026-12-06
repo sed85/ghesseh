@@ -11,6 +11,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -32,8 +34,8 @@ import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private static final String VIRTUAL_HOST = "appassets.androidplatform.net";
-    private static final String OFFLINE_BASE_URL = "https://" + VIRTUAL_HOST + "/";
-    private static final String PREFS_NAME = "ghesseh_server_prefs";
+    private static final String OFFLINE_URL = "https://" + VIRTUAL_HOST + "/";
+    private static final String PREFS_NAME = "ghesseh_server_prefs_v2";
     private static final String KEY_SERVER_URL = "custom_server_url";
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
@@ -94,6 +96,21 @@ public class MainActivity extends Activity {
 
         final AssetManager assets = getAssets();
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            try {
+                ServiceWorkerController.getInstance()
+                        .setServiceWorkerClient(
+                                new ServiceWorkerClient() {
+                                    @Override
+                                    public WebResourceResponse shouldInterceptRequest(
+                                            WebResourceRequest request) {
+                                        return interceptLocalAsset(assets, request);
+                                    }
+                                });
+            } catch (Exception ignored) {
+            }
+        }
+
         webView.setWebViewClient(
                 new WebViewClient() {
                     @Override
@@ -107,9 +124,7 @@ public class MainActivity extends Activity {
                         Uri activeUri = activeUrl.isEmpty() ? null : Uri.parse(activeUrl);
 
                         if (VIRTUAL_HOST.equalsIgnoreCase(host)) {
-                            // Load bundled route HTML directly when navigating inside offline app
-                            loadBundledRoute(view, assets, uri.getPath());
-                            return true;
+                            return false;
                         }
                         if (activeUri != null
                                 && activeUri.getHost() != null
@@ -142,7 +157,22 @@ public class MainActivity extends Activity {
                             Uri failedUri = request.getUrl();
                             if (failedUri != null
                                     && !VIRTUAL_HOST.equalsIgnoreCase(failedUri.getHost())) {
-                                view.post(() -> loadBundledRoute(view, assets, "/"));
+                                view.post(() -> view.loadUrl(OFFLINE_URL));
+                            } else if (failedUri != null && error != null) {
+                                final String desc = String.valueOf(error.getDescription());
+                                final int code = error.getErrorCode();
+                                view.post(
+                                        () -> {
+                                            String diag =
+                                                    "<html dir='rtl' lang='fa'><body style='font-family:sans-serif;padding:24px;background:#FBF6EE;color:#2B2420'>"
+                                                            + "<h3>خطای WebView</h3><p>Code: "
+                                                            + code
+                                                            + " | "
+                                                            + desc
+                                                            + "</p></body></html>";
+                                            view.loadDataWithBaseURL(
+                                                    null, diag, "text/html", "UTF-8", null);
+                                        });
                             }
                         }
                     }
@@ -171,46 +201,7 @@ public class MainActivity extends Activity {
                 });
 
         String target = getActiveServerUrl();
-        if (target.isEmpty()) {
-            loadBundledRoute(webView, assets, "/");
-        } else {
-            webView.loadUrl(target);
-        }
-    }
-
-    private void loadBundledRoute(WebView view, AssetManager assets, String rawPath) {
-        String path = (rawPath == null || rawPath.isEmpty() || "/".equals(rawPath)) ? "" : rawPath;
-        String rel = path.startsWith("/") ? path.substring(1) : path;
-        String trimmed = rel.replaceAll("/+$", "");
-
-        String[] candidates =
-                trimmed.isEmpty()
-                        ? new String[] {"web/index.html"}
-                        : new String[] {
-                            "web/" + trimmed + "/index.html",
-                            "web/" + trimmed,
-                            "web/index.html"
-                        };
-
-        String lastErr = "";
-        for (String candidate : candidates) {
-            try (InputStream is = assets.open(candidate)) {
-                String html = readStreamUtf8(is);
-                String pageUrl = OFFLINE_BASE_URL + (trimmed.isEmpty() ? "" : trimmed + "/");
-                view.loadDataWithBaseURL(pageUrl, html, "text/html", "UTF-8", pageUrl);
-                return;
-            } catch (IOException e) {
-                lastErr = e.getMessage();
-            }
-        }
-
-        String diagHtml =
-                "<html dir='rtl' lang='fa'><body style='font-family:sans-serif;padding:24px;background:#FBF6EE;color:#2B2420'>"
-                        + "<h2>خطا در خواندن فایل داخلی APK</h2>"
-                        + "<p>"
-                        + lastErr
-                        + "</p></body></html>";
-        view.loadDataWithBaseURL(OFFLINE_BASE_URL, diagHtml, "text/html", "UTF-8", null);
+        webView.loadUrl(target.isEmpty() ? OFFLINE_URL : target);
     }
 
     private WebResourceResponse interceptLocalAsset(
@@ -256,6 +247,15 @@ public class MainActivity extends Activity {
                 String mime = guessMimeType(candidate);
                 String encoding = isTextMime(mime) ? "UTF-8" : null;
                 return new WebResourceResponse(mime, encoding, 200, "OK", headers, stream);
+            } catch (IOException ignored) {
+            }
+        }
+
+        boolean looksLikeStaticAsset = trimmed.contains(".") && !trimmed.endsWith(".html");
+        if (!looksLikeStaticAsset) {
+            try {
+                InputStream fallback = assets.open("web/index.html");
+                return new WebResourceResponse("text/html", "UTF-8", 200, "OK", headers, fallback);
             } catch (IOException ignored) {
             }
         }
@@ -320,14 +320,7 @@ public class MainActivity extends Activity {
                     .edit()
                     .putString(KEY_SERVER_URL, clean)
                     .apply();
-            runOnUiThread(
-                    () -> {
-                        if (clean.isEmpty()) {
-                            loadBundledRoute(webView, getAssets(), "/");
-                        } else {
-                            webView.loadUrl(clean);
-                        }
-                    });
+            runOnUiThread(() -> webView.loadUrl(clean.isEmpty() ? OFFLINE_URL : clean));
         }
 
         @JavascriptInterface
@@ -336,7 +329,7 @@ public class MainActivity extends Activity {
                     .edit()
                     .putString(KEY_SERVER_URL, "")
                     .apply();
-            runOnUiThread(() -> loadBundledRoute(webView, getAssets(), "/"));
+            runOnUiThread(() -> webView.loadUrl(OFFLINE_URL));
         }
     }
 

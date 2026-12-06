@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
           {product.isFree ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#1F5C4A] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
               <Sparkles className="h-3 w-3" />
-              <span>رایگان</span>
+              <span>رایگان توسط ادمین</span>
             </span>
           ) : owned ? (
             <span className="rounded-full bg-[#1F5C4A] px-2.5 py-1 text-xs font-bold text-white shadow-sm">

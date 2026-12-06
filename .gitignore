@@ -12,5 +12,7 @@ coverage
 apps/web/.next
 apps/web/out
 apps/web/*.apk
+apps/web/*.idsig
+*.tsbuildinfo
 apps/web/android-direct/build
 apps/web/android-direct/assets

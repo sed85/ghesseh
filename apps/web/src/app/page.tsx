@@ -92,11 +92,11 @@ export default function HomePage() {
                 <ArrowLeft className="h-4 w-4" />
               </Link>
               <Link
-                href="/p/sound-of-rain-kind-frog"
+                href={freeStories[0] ? `/p/${freeStories[0].slug}` : '/p/adventures-of-turquoise-forest'}
                 className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
               >
                 <Play className="h-4 w-4 fill-current" />
-                <span>شنیدن قصه رایگان</span>
+                <span>{freeStories[0] ? 'شنیدن قصه رایگان' : 'شنیدن پیش‌نمایش قصه'}</span>
               </Link>
             </div>
           </div>
@@ -227,17 +227,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Free Story Row */}
+      {/* Free Story Row (Only products marked free by Admin) */}
       {freeStories.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="font-story text-2xl text-[#1F5C4A]">قصه رایگان برای شروع</h2>
+          <h2 className="font-story text-2xl text-[#1F5C4A]">قصه‌های رایگان‌شده توسط ادمین</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {freeStories.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </section>
-      ) : null}
+      ) : (
+        <section className="rounded-3xl border border-dashed border-[#D6C7B2] bg-[#FFFDF9]/80 p-5 text-sm text-[#6C5E56]">
+          <strong className="text-[#1F5C4A]">همه قصه‌ها به‌صورت پیش‌فرض پولی هستند:</strong> در حال
+          حاضر هیچ قصه‌ای رایگان نشده است؛ مدیر کل می‌تواند از بخش «محصولات و فایل‌ها» در{' '}
+          <Link href="/admin" className="font-bold text-[#1F5C4A] underline">
+            پنل ادمین
+          </Link>{' '}
+          هر قصه‌ای را به‌دلخواه رایگان کند.
+        </section>
+      )}
 
       {/* Future Courses / Books Teaser (Phase 4 Preview Only) */}
       <section className="space-y-4">
