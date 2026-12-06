@@ -95,7 +95,7 @@ export function OfflineNoticeBanner() {
     <div className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
       <div className="flex items-center gap-2.5">
         <WifiOff className="h-5 w-5 shrink-0 text-amber-700" />
-        <span>اتصال برقرار نیست — پوسته اپلیکیشن در حالت آفلاین آماده است؛ برای پخش و ثبت سفارش اتصال داخلی لازم است.</span>
+        <span>اتصال اینترنت برقرار نیست — برای پخش آنلاین قصه‌ها و ثبت سفارش اتصال اینترنت لازم است.</span>
       </div>
     </div>
   );

@@ -15,6 +15,7 @@ import {
   Shield,
   SkipBack,
   SkipForward,
+  WifiOff,
 } from 'lucide-react';
 import { usePrototype } from '@/context/PrototypeContext';
 import { EmptyStateCard } from '@/components/PageStateViews';
@@ -35,6 +36,7 @@ export default function AudioPlayerPage() {
   const {
     products,
     hasAccessToProduct,
+    isOnline,
     playback,
     playEpisode,
     togglePlay,
@@ -95,6 +97,33 @@ export default function AudioPlayerPage() {
     );
   }
 
+  if (!isOnline) {
+    return (
+      <div className="mx-auto flex min-h-screen max-w-xl items-center px-4 py-12">
+        <div className="w-full rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-8 text-center shadow-lg">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-800">
+            <WifiOff className="h-8 w-8" />
+          </div>
+          <h1 className="font-story mt-4 text-2xl text-[#1F5C4A]">
+            پخش قصه فقط به‌صورت آنلاین امکان‌پذیر است
+          </h1>
+          <p className="mt-2 text-sm leading-7 text-[#6C5E56]">
+            برای حفاظت از محتوای آموزشی، امکان دانلود یا پخش آفلاین قصه‌ها وجود ندارد. لطفاً
+            اتصال اینترنت خود را برقرار کنید و دوباره پخش را بزنید.
+          </p>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-2xl bg-[#1F5C4A] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#164437]"
+          >
+            <ArrowRight className="h-4 w-4" />
+            <span>بازگشت</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const currentIdx = targetProduct.episodes.findIndex((e) => e.id === targetEpisode.id);
   const prevEpisode = currentIdx > 0 ? targetProduct.episodes[currentIdx - 1] : null;
   const nextEpisode =
@@ -110,10 +139,13 @@ export default function AudioPlayerPage() {
     : progressMap[targetEpisode.id]?.positionSec ?? 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#1F5C4A] via-[#194A3B] to-[#12362B] px-4 py-6 text-[#FBF6EE]">
+    <div
+      onContextMenu={(e) => e.preventDefault()}
+      className="no-media-save min-h-screen bg-gradient-to-b from-[#1F5C4A] via-[#194A3B] to-[#12362B] px-4 py-6 text-[#FBF6EE]"
+    >
       <div className="mx-auto max-w-2xl space-y-6">
         {/* Top Bar */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => router.back()}
@@ -125,7 +157,7 @@ export default function AudioPlayerPage() {
 
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#FCE8C2]">
             <Shield className="h-3.5 w-3.5 text-[#E8A33D]" />
-            <span>استریم امن HLS AES-128 (پیش‌نمایش طراحی)</span>
+            <span>پخش آنلاین امن • بدون امکان دانلود</span>
           </span>
         </div>
 
@@ -139,6 +171,7 @@ export default function AudioPlayerPage() {
             <img
               src={targetProduct.coverUrl}
               alt={targetProduct.title}
+              draggable={false}
               className="h-full w-full object-cover"
             />
           </div>

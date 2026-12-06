@@ -22,7 +22,8 @@ export function StickyMiniPlayer() {
 
   return (
     <div
-      className={`fixed inset-x-3 z-40 mx-auto max-w-xl ${bottomOffset} animate-fade-up`}
+      onContextMenu={(e) => e.preventDefault()}
+      className={`no-media-save fixed inset-x-3 z-40 mx-auto max-w-xl ${bottomOffset} animate-fade-up`}
       role="region"
       aria-label="مینی‌پلیر فعال"
     >

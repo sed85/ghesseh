@@ -1,6 +1,15 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import {
   INITIAL_AUDIT_LOGS,
   INITIAL_BANK_SETTINGS,
@@ -64,6 +73,7 @@ interface PrototypeContextValue {
   updateBankSettings: (patch: Partial<BankSettings>) => void;
   auditLogs: AuditLogEntry[];
   progressMap: Record<string, ListeningProgressItem>;
+  isOnline: boolean;
   playback: PlaybackState;
   currentEpisode: Episode | null;
   currentProduct: Product | null;
@@ -100,6 +110,18 @@ interface PrototypeContextValue {
 
 const PrototypeContext = createContext<PrototypeContextValue | null>(null);
 
+const subscribeOnlineStatus = (callback: () => void) => {
+  window.addEventListener('online', callback);
+  window.addEventListener('offline', callback);
+  return () => {
+    window.removeEventListener('online', callback);
+    window.removeEventListener('offline', callback);
+  };
+};
+
+const getOnlineSnapshot = () => (typeof navigator !== 'undefined' ? navigator.onLine : true);
+const getOnlineServerSnapshot = () => true;
+
 export function PrototypeProvider({ children }: { children: React.ReactNode }) {
   const [role, setRoleState] = useState<Role>('user');
   const [user, setUser] = useState<UserProfile>(INITIAL_USER);
@@ -113,6 +135,11 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(INITIAL_AUDIT_LOGS);
   const [progressMap, setProgressMap] = useState<Record<string, ListeningProgressItem>>(INITIAL_PROGRESS);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const isOnline = useSyncExternalStore(
+    subscribeOnlineStatus,
+    getOnlineSnapshot,
+    getOnlineServerSnapshot,
+  );
 
   const [playback, setPlayback] = useState<PlaybackState>({
     episodeId: null,
@@ -136,6 +163,27 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
+
+  // Enforce online-only streaming (no offline caching or file downloads)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleOnline = () => {
+      showToast('اتصال اینترنت برقرار شد؛ پخش آنلاین در دسترس است.', 'success');
+    };
+    const handleOffline = () => {
+      storybookSynth.stop();
+      setPlayback((prev) => (prev.isPlaying ? { ...prev, isPlaying: false } : prev));
+      showToast('اتصال اینترنت قطع شد؛ پخش قصه فقط به‌صورت آنلاین انجام می‌شود.', 'warning');
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [showToast]);
 
   const hasAccessToProduct = useCallback(
     (productId: string) => {
@@ -252,6 +300,14 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
 
   const playEpisode = useCallback(
     (episodeId: string, options?: { previewOnly?: boolean }) => {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        storybookSynth.stop();
+        showToast(
+          'برای پخش آنلاین قصه باید به اینترنت متصل باشید (امکان دانلود یا پخش آفلاین وجود ندارد).',
+          'warning',
+        );
+        return;
+      }
       const { episode, product } = findEpisodeAndProduct(episodeId);
       if (!episode || !product) return;
       const owned = hasAccessToProduct(product.id);
@@ -278,11 +334,21 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
   );
 
   const togglePlay = useCallback(() => {
+    const curr = playbackRef.current;
+    if (!curr.episodeId) return;
+    if (!curr.isPlaying && typeof navigator !== 'undefined' && !navigator.onLine) {
+      storybookSynth.stop();
+      showToast(
+        'برای پخش آنلاین قصه باید به اینترنت متصل باشید (امکان دانلود یا پخش آفلاین وجود ندارد).',
+        'warning',
+      );
+      return;
+    }
     setPlayback((prev) => {
       if (!prev.episodeId) return prev;
       return { ...prev, isPlaying: !prev.isPlaying };
     });
-  }, []);
+  }, [showToast]);
 
   const seekTo = useCallback(
     (sec: number) => {
@@ -817,6 +883,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       updateBankSettings,
       auditLogs,
       progressMap,
+      isOnline,
       playback,
       currentEpisode,
       currentProduct,
@@ -854,6 +921,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       dismissToast,
       grantManualAccess,
       hasAccessToProduct,
+      isOnline,
       loginMockAs,
       orders,
       ownedProductIds,

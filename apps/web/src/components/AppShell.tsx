@@ -258,9 +258,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
             <div className="rounded-2xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 text-xs leading-6 text-[#6C5E56]">
-              <strong className="block text-sm text-[#1F5C4A]">خرید مطمئن و دسترسی همیشگی</strong>
-              تمامی قصه‌ها بدون تبلیغات و با پخش مستقیم در مرورگر ارائه می‌شوند. پس از ثبت و تأیید
-              کارت‌به‌کارت، دسترسی دائمی به مجموعه در حساب کاربری و فضای کودک شما فعال می‌شود.
+              <strong className="block text-sm text-[#1F5C4A]">پخش آنلاین امن و بدون دانلود</strong>
+              تمامی قصه‌ها بدون تبلیغات و فقط به‌صورت آنلاین روی سایت و اپ پخش می‌شوند؛ امکان دانلود
+              فایل یا ذخیره آفلاین وجود ندارد. پس از تأیید کارت‌به‌کارت، دسترسی دائمی به مجموعه در
+              حساب کاربری و فضای کودک شما فعال می‌شود.
             </div>
           </div>
 

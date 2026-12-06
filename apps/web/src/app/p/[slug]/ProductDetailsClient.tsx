@@ -29,6 +29,7 @@ export default function ProductDetailsPage() {
   const {
     products,
     role,
+    isOnline,
     hasAccessToProduct,
     playEpisode,
     createOrder,
@@ -83,11 +84,12 @@ export default function ProductDetailsPage() {
       {/* Top Product Overview */}
       <section className="grid gap-8 rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm sm:p-8 lg:grid-cols-12">
         {/* 4-Image Gallery */}
-        <div className="space-y-3 lg:col-span-5">
+        <div className="no-media-save space-y-3 lg:col-span-5" onContextMenu={(e) => e.preventDefault()}>
           <div className="aspect-square overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#F4EBDD]">
             <img
               src={activeImage}
               alt={product.title}
+              draggable={false}
               className="h-full w-full object-cover transition duration-300"
             />
           </div>
@@ -209,7 +211,9 @@ export default function ProductDetailsPage() {
                     type="button"
                     onClick={() => {
                       playEpisode(previewEpisode.id, { previewOnly: true });
-                      showToast('پخش پیش‌نمایش ۳۰ ثانیه‌ای آغاز شد.', 'info');
+                      if (isOnline) {
+                        showToast('پخش آنلاین پیش‌نمایش ۳۰ ثانیه‌ای آغاز شد.', 'info');
+                      }
                     }}
                     className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl border border-[#1F5C4A]/30 bg-[#FFFDF9] px-5 py-3 text-sm font-bold text-[#1F5C4A] transition hover:bg-[#E5F0EC]"
                   >
@@ -223,7 +227,7 @@ export default function ProductDetailsPage() {
             <div className="flex items-center gap-2 border-t border-[#E7DCCB] pt-3 text-xs text-[#6C5E56]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#1F5C4A]" />
               <span>
-                پرداخت کارت‌به‌کارت با تأیید سریع ادمین • پخش امن رمزگذاری‌شده داخل اپلیکیشن (بدون لینک دانلود عمومی)
+                پرداخت کارت‌به‌کارت با تأیید سریع ادمین • پخش فقط به‌صورت آنلاین روی سایت و اپ (امکان دانلود یا ذخیره آفلاین بسته است)
               </span>
             </div>
           </div>

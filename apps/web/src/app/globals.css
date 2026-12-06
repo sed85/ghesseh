@@ -73,6 +73,14 @@ body {
   }
 }
 
+.no-media-save,
+.no-media-save img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* Custom audio range slider */
 input[type="range"].story-slider {
   -webkit-appearance: none;
