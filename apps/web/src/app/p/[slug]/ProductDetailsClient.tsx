@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   ArrowRight,
+  BookOpenText,
   CheckCircle2,
   Clock,
   Headphones,
@@ -82,15 +83,15 @@ export default function ProductDetailsPage() {
       </div>
 
       {/* Top Product Overview */}
-      <section className="grid gap-8 rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm sm:p-8 lg:grid-cols-12">
-        {/* 4-Image Gallery */}
-        <div className="no-media-save space-y-3 lg:col-span-5" onContextMenu={(e) => e.preventDefault()}>
-          <div className="aspect-square overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#F4EBDD]">
+      <section className="grid items-start gap-8 rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm sm:p-8 lg:grid-cols-12">
+        {/* 4-Image Gallery (16:9 friendly, zero cropping) */}
+        <div className="no-media-save space-y-3 lg:col-span-6" onContextMenu={(e) => e.preventDefault()}>
+          <div className="aspect-video overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#F4EBDD]">
             <img
               src={activeImage}
               alt={product.title}
               draggable={false}
-              className="h-full w-full object-cover transition duration-300"
+              className="h-full w-full object-contain transition duration-300"
             />
           </div>
           <div className="grid grid-cols-4 gap-2.5">
@@ -99,20 +100,20 @@ export default function ProductDetailsPage() {
                 key={`${url}-${idx}`}
                 type="button"
                 onClick={() => setSelectedImageIdx(idx)}
-                className={`aspect-square overflow-hidden rounded-2xl border-2 transition ${
+                className={`aspect-video overflow-hidden rounded-2xl border-2 bg-[#F4EBDD] transition ${
                   idx === selectedImageIdx
                     ? 'border-[#1F5C4A] ring-2 ring-[#E8A33D]/50'
                     : 'border-transparent opacity-75 hover:opacity-100'
                 }`}
               >
-                <img src={url} alt={`تصویر ${toPersianDigits(idx + 1)}`} className="h-full w-full object-cover" />
+                <img src={url} alt={`تصویر ${toPersianDigits(idx + 1)}`} className="h-full w-full object-contain" />
               </button>
             ))}
           </div>
         </div>
 
         {/* Info & Main Purchase/Play CTA */}
-        <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
+        <div className="flex flex-col justify-between space-y-6 lg:col-span-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#E5F0EC] px-3 py-1 text-xs font-bold text-[#1F5C4A]">
@@ -234,11 +235,62 @@ export default function ProductDetailsPage() {
         </div>
       </section>
 
+      {/* Optional Teaser Video (No Download Controls) */}
+      {product.teaserVideoUrl ? (
+        <section
+          onContextMenu={(e) => e.preventDefault()}
+          className="no-media-save rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm sm:p-6"
+        >
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-story text-2xl text-[#1F5C4A]">ویدیوی معرفی بسته</h2>
+            <span className="rounded-full bg-[#E5F0EC] px-3 py-1 text-xs font-bold text-[#1F5C4A]">
+              پخش آنلاین • بدون امکان دانلود
+            </span>
+          </div>
+          <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#2B2420]">
+            <video
+              src={product.teaserVideoUrl}
+              poster={product.coverUrl}
+              controls
+              controlsList="nodownload noplaybackrate"
+              disablePictureInPicture
+              playsInline
+              onContextMenu={(e) => e.preventDefault()}
+              className="w-full"
+            />
+          </div>
+        </section>
+      ) : null}
+
+      {/* Included Book PDF Notice for Ten Stories Pack */}
+      {product.id === 'prod-ten-stories' ? (
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FDF2DD] text-[#8E5608]">
+              <BookOpenText className="h-6 w-6" />
+            </div>
+            <div>
+              <h2 className="font-story text-xl text-[#1F5C4A]">
+                کتاب متنی ۱۰ قصه (PDF) همراه همین بسته است
+              </h2>
+              <p className="mt-1 text-xs leading-6 text-[#6C5E56] sm:text-sm">
+                علاوه بر ۱۰ قصه صوتی و ۱۰ فایل «سخنی با والدین»، نسخه متنی مصور قصه‌ها (فایل
+                PDF) نیز پس از تهیه بسته به‌صورت مطالعه آنلاین بدون امکان دانلود در دسترس شما قرار
+                می‌گیرد.
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-[#E5F0EC] px-3.5 py-1.5 text-xs font-bold text-[#1F5C4A]">
+            همراه بسته ده قصه
+          </span>
+        </section>
+      ) : null}
+
       {/* Episode List */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="font-story text-2xl text-[#1F5C4A]">
-            فهرست قسمت‌های پک ({toPersianDigits(product.episodes.length)} قصه)
+            فهرست قسمت‌های مجموعه ({toPersianDigits(product.episodes.length)} بخش)
           </h2>
         </div>
 
@@ -277,6 +329,15 @@ export default function ProductDetailsPage() {
                     </div>
                     <p className="mt-0.5 text-xs leading-6 text-[#6C5E56]">
                       {ep.summary} • راوی: {ep.narrator}
+                      {ep.audioUrl ? (
+                        <span className="mr-2 inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+                          صوت واقعی آماده پخش
+                        </span>
+                      ) : ep.mediaNote ? (
+                        <span className="mr-2 inline-block rounded-full bg-[#FDF2DD] px-2 py-0.5 text-[10px] font-bold text-[#8E5608]">
+                          در انتظار بارگذاری فایل اصلی
+                        </span>
+                      ) : null}
                     </p>
                   </div>
                 </div>

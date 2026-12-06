@@ -123,7 +123,7 @@ export default function KidsModePage() {
                   }}
                   className={`group flex flex-col overflow-hidden rounded-[28px] border-2 p-4 text-right shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${CARD_THEMES[product.kidsCardColor]}`}
                 >
-                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white/70 shadow-inner">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-white/70 shadow-inner">
                     <img
                       src={product.coverUrl}
                       alt={product.title}

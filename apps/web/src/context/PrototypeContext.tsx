@@ -164,6 +164,9 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const activeAudioSrcRef = useRef<string | null>(null);
+
   // Enforce online-only streaming (no offline caching or file downloads)
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -172,6 +175,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       showToast('اتصال اینترنت برقرار شد؛ پخش آنلاین در دسترس است.', 'success');
     };
     const handleOffline = () => {
+      audioRef.current?.pause();
       storybookSynth.stop();
       setPlayback((prev) => (prev.isPlaying ? { ...prev, isPlaying: false } : prev));
       showToast('اتصال اینترنت قطع شد؛ پخش قصه فقط به‌صورت آنلاین انجام می‌شود.', 'warning');
@@ -245,13 +249,121 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
     playbackRef.current = playback;
   }, [playback]);
 
-  // Manage real Web Audio synthesis + playback tick
+  // Manage real HTML5 online audio stream + Web Audio fallback when audioUrl is pending upload
   useEffect(() => {
     if (!playback.isPlaying || !currentEpisode) {
+      audioRef.current?.pause();
       storybookSynth.stop();
       return;
     }
 
+    const audioUrl = currentEpisode.audioUrl;
+
+    if (audioUrl && typeof Audio !== 'undefined') {
+      storybookSynth.stop();
+      if (!audioRef.current) {
+        audioRef.current = new Audio();
+        audioRef.current.preload = 'none';
+      }
+      const audio = audioRef.current;
+
+      const applyStartPos = () => {
+        const curr = playbackRef.current;
+        const maxSec = curr.isPreviewOnly
+          ? Math.min(30, Math.floor(audio.duration || currentEpisode.durationSec))
+          : Math.floor(audio.duration || currentEpisode.durationSec);
+        const startAt = Math.max(0, Math.min(maxSec, curr.positionSec));
+        if (Math.abs(audio.currentTime - startAt) > 1.2) {
+          audio.currentTime = startAt;
+        }
+        audio.playbackRate = curr.playbackRate;
+      };
+
+      if (activeAudioSrcRef.current !== audioUrl) {
+        activeAudioSrcRef.current = audioUrl;
+        audio.src = audioUrl;
+        audio.load();
+      }
+      if (audio.readyState >= 1) {
+        applyStartPos();
+      } else {
+        audio.addEventListener('loadedmetadata', applyStartPos, { once: true });
+      }
+      audio.playbackRate = playback.playbackRate;
+
+      const onTimeUpdate = () => {
+        const curr = playbackRef.current;
+        if (!curr.isPlaying) return;
+        const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : currentEpisode.durationSec;
+        const maxSec = curr.isPreviewOnly ? Math.min(30, duration) : duration;
+        const pos = Math.min(maxSec, audio.currentTime);
+        saveEpisodeProgress(currentEpisode, pos, curr.isPreviewOnly);
+
+        if (pos >= maxSec) {
+          audio.pause();
+          setPlayback((prev) => ({
+            ...prev,
+            isPlaying: false,
+            positionSec: Math.floor(maxSec),
+          }));
+          if (curr.isPreviewOnly) {
+            showToast('پایان پیش‌نمایش ۳۰ ثانیه‌ای — برای شنیدن کامل بسته را تهیه کنید.', 'info');
+          }
+          return;
+        }
+
+        setPlayback((prev) =>
+          Math.floor(prev.positionSec) === Math.floor(pos)
+            ? prev
+            : { ...prev, positionSec: Math.floor(pos) },
+        );
+      };
+
+      const onEnded = () => {
+        setPlayback((prev) => ({
+          ...prev,
+          isPlaying: false,
+          positionSec: currentEpisode.durationSec,
+        }));
+      };
+
+      const onError = () => {
+        showToast('بارگذاری فایل صوتی با مشکل روبه‌رو شد؛ اتصال اینترنت را بررسی کنید.', 'error');
+        setPlayback((prev) => ({ ...prev, isPlaying: false }));
+      };
+
+      audio.addEventListener('timeupdate', onTimeUpdate);
+      audio.addEventListener('ended', onEnded);
+      audio.addEventListener('error', onError);
+
+      void audio.play().catch(() => {
+        // Autoplay restriction handled gracefully
+      });
+
+      const sleepInterval = window.setInterval(() => {
+        setPlayback((prev) => {
+          if (!prev.isPlaying || prev.sleepRemainingSec === null) return prev;
+          const nextSleep = prev.sleepRemainingSec - 1;
+          if (nextSleep <= 0) {
+            audio.pause();
+            return { ...prev, isPlaying: false, sleepTimerMin: null, sleepRemainingSec: null };
+          }
+          return { ...prev, sleepRemainingSec: nextSleep };
+        });
+      }, 1000);
+
+      return () => {
+        window.clearInterval(sleepInterval);
+        audio.removeEventListener('loadedmetadata', applyStartPos);
+        audio.removeEventListener('timeupdate', onTimeUpdate);
+        audio.removeEventListener('ended', onEnded);
+        audio.removeEventListener('error', onError);
+        audio.pause();
+      };
+    }
+
+    // Fallback Web Audio synth for episodes awaiting large-file upload
+    audioRef.current?.pause();
     storybookSynth.start(currentEpisode.melodySeed, playback.playbackRate);
 
     const interval = window.setInterval(() => {
@@ -296,7 +408,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       window.clearInterval(interval);
       storybookSynth.stop();
     };
-  }, [currentEpisode, playback.isPlaying, playback.playbackRate, saveEpisodeProgress]);
+  }, [currentEpisode, playback.isPlaying, playback.playbackRate, saveEpisodeProgress, showToast]);
 
   const playEpisode = useCallback(
     (episodeId: string, options?: { previewOnly?: boolean }) => {
@@ -357,6 +469,9 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       const curr = playbackRef.current;
       const maxSec = curr.isPreviewOnly ? Math.min(30, ep.durationSec) : ep.durationSec;
       const clamped = Math.max(0, Math.min(maxSec, sec));
+      if (audioRef.current && ep.audioUrl) {
+        audioRef.current.currentTime = clamped;
+      }
       saveEpisodeProgress(ep, clamped, curr.isPreviewOnly);
       setPlayback((prev) => ({
         ...prev,
@@ -396,6 +511,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
   );
 
   const stopPlayback = useCallback(() => {
+    audioRef.current?.pause();
     storybookSynth.stop();
     setPlayback({
       episodeId: null,

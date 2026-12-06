@@ -127,7 +127,7 @@ export default function CheckoutPage() {
           <img
             src={order.productCover}
             alt={order.productTitle}
-            className="h-20 w-20 rounded-2xl object-cover"
+            className="aspect-video w-32 rounded-2xl bg-[#F4EBDD] object-cover"
           />
           <div className="min-w-0 flex-1">
             <h2 className="font-story text-2xl text-[#1F5C4A]">{order.productTitle}</h2>

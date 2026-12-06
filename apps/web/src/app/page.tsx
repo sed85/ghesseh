@@ -21,28 +21,28 @@ import { withBasePath } from '@/lib/serverConfig';
 
 const HERO_SLIDES = [
   {
-    badge: 'قصه‌های صوتی اصیل برای خواب آرام و تخیل کودک',
-    title: 'دنیای امن قصه‌های صوتی برای کودک، خیال راحت برای والدین',
-    desc: 'مجموعه‌های قصه صوتی با روایت گرم، بدون تبلیغات و بدون لینک دانلود؛ آماده پخش در گوشی، تبلت و ماشین.',
-    ctaLabel: 'مشاهده فروشگاه قصه‌ها',
-    ctaHref: '/shop',
-    image: withBasePath('/images/cover-forest.png'),
+    badge: 'بسته ده قصه از گوشه گوشه دنیا • آقای قصه‌گو',
+    title: '۱۰ قصه صوتی تربیتی همراه با سوالات و راهنمای والدین',
+    desc: 'مجموعه کامل طه رئیسیان (@rahaakids) بدون تبلیغات و با پخش آنلاین امن؛ شامل ۱۰ قصه شنیدنی، ۱۰ فایل سخنی با والدین و فایل متنی.',
+    ctaLabel: 'مشاهده بسته ده قصه (۱۰۰٬۰۰۰ تومان)',
+    ctaHref: '/p/ten-stories-around-the-world',
+    image: withBasePath('/media/cover-ten-stories.jpg'),
   },
   {
-    badge: 'فضای کودک بدون قیمت و دکمه خرید',
-    title: 'فضای امن کودکانه با قفل خروج والدین',
-    desc: 'در حالت کودک فقط قصه‌های خریداری‌شده با کاورهای بزرگ و رنگ‌های شاد نمایش داده می‌شوند تا کودک بدون نگرانی گوش دهد.',
+    badge: 'هدیه رایگان برای والدین و مربیان',
+    title: 'دوره رایگان: چرا قصه‌گویی، چگونه قصه‌گویی؟',
+    desc: '۷ بخش آموزشی کوتاه و کاربردی با تدریس طه رئیسیان درباره اصول انتخاب قصه، لحن روایت و ارتباط عمیق با کودک.',
+    ctaLabel: 'شنیدن دوره رایگان',
+    ctaHref: '/p/why-and-how-storytelling-course',
+    image: withBasePath('/images/cover-lantern.png'),
+  },
+  {
+    badge: 'فضای امن کودک بدون قیمت و دکمه خرید',
+    title: 'پخش آنلاین مطمئن در فضای اختصاصی کودکانه',
+    desc: 'کودک بدون تبلیغ و بدون خروج تصادفی قصه‌های خود را گوش می‌دهد و پیشرفت شنیداری هر قسمت ذخیره می‌شود.',
     ctaLabel: 'ورود به فضای کودک',
     ctaHref: '/kids',
     image: withBasePath('/images/cover-pomegranate.png'),
-  },
-  {
-    badge: 'خرید آسان با کارت‌به‌کارت و پشتیبانی ایتا',
-    title: 'پشتیبانی مستقیم برای شرکت‌کنندگان دوره‌های حضوری',
-    desc: 'اگر از طریق کانال ایتا یا تلگرام خرید کرده‌اید، تنها با شماره موبایل خود وارد شوید و بلافاصله به قصه‌ها دسترسی بگیرید.',
-    ctaLabel: 'ورود و فعال‌سازی حساب',
-    ctaHref: '/auth',
-    image: withBasePath('/images/cover-lantern.png'),
   },
 ];
 
@@ -92,24 +92,24 @@ export default function HomePage() {
                 <ArrowLeft className="h-4 w-4" />
               </Link>
               <Link
-                href={freeStories[0] ? `/p/${freeStories[0].slug}` : '/p/adventures-of-turquoise-forest'}
+                href={freeStories[0] ? `/p/${freeStories[0].slug}` : '/p/ten-stories-around-the-world'}
                 className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
               >
                 <Play className="h-4 w-4 fill-current" />
-                <span>{freeStories[0] ? 'شنیدن قصه رایگان' : 'شنیدن پیش‌نمایش قصه'}</span>
+                <span>{freeStories[0] ? 'شنیدن دوره رایگان قصه‌گویی' : 'شنیدن پیش‌نمایش قصه'}</span>
               </Link>
             </div>
           </div>
 
           <div className="relative flex justify-center md:col-span-5">
-            <div className="relative h-60 w-60 overflow-hidden rounded-3xl border-4 border-[#E8A33D]/60 bg-[#FBF6EE] shadow-2xl sm:h-72 sm:w-72">
+            <div className="relative aspect-video w-full max-w-[460px] overflow-hidden rounded-3xl border-4 border-[#E8A33D]/60 bg-[#FBF6EE] shadow-2xl">
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="h-full w-full object-cover transition-all duration-500"
+                className="h-full w-full object-contain transition-all duration-500"
               />
             </div>
-            <div className="animate-float-gentle absolute -bottom-3 -right-1 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#E8A33D] bg-[#FBF6EE] shadow-lg sm:right-2">
+            <div className="animate-float-gentle absolute -top-3 -left-1 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#E8A33D] bg-[#FBF6EE] shadow-lg sm:left-1">
               <img src={withBasePath('/images/narrator-owl.png')} alt="راوی قصه" className="h-full w-full object-cover" />
             </div>
           </div>
@@ -245,7 +245,7 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">پک‌های قصه صوتی</h2>
+            <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">بسته‌های قصه صوتی</h2>
             <p className="mt-1 text-sm text-[#6C5E56]">
               هر پک شامل چندین قسمت داستان صوتی با پیش‌نمایش رایگان ۳۰ ثانیه‌ای است
             </p>
@@ -269,7 +269,7 @@ export default function HomePage() {
       {/* Free Story Row (Only products marked free by Admin) */}
       {freeStories.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="font-story text-2xl text-[#1F5C4A]">قصه‌های هدیه رایگان</h2>
+          <h2 className="font-story text-2xl text-[#1F5C4A]">دوره‌ها و قصه‌های هدیه رایگان</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {freeStories.map((product) => (
               <ProductCard key={product.id} product={product} />
@@ -289,7 +289,7 @@ export default function HomePage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              href="/p/adventures-of-turquoise-forest"
+              href="/p/ten-stories-around-the-world"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[#E8A33D] px-4 py-2 text-sm font-bold text-[#2B2420] shadow-sm transition hover:bg-[#d8942e]"
             >
               <Play className="h-4 w-4 fill-current" />

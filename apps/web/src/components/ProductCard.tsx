@@ -14,12 +14,12 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-3.5 shadow-[0_6px_24px_rgba(43,36,32,0.05)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(31,92,74,0.12)]">
-      <Link href={`/p/${product.slug}`} className="relative block aspect-square overflow-hidden rounded-2xl bg-[#F4EBDD]">
+      <Link href={`/p/${product.slug}`} className="relative block aspect-video overflow-hidden rounded-2xl bg-[#F4EBDD]">
         <img
           src={product.coverUrl}
           alt={product.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2">
           <span className="rounded-full bg-[#FFFDF9]/92 px-2.5 py-1 text-xs font-bold text-[#2B2420] backdrop-blur-sm">

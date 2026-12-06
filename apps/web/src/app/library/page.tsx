@@ -101,7 +101,7 @@ export default function LibraryPage() {
                     <img
                       src={product.coverUrl}
                       alt={product.title}
-                      className="h-28 w-28 rounded-2xl object-cover shadow-sm sm:h-32 sm:w-32"
+                      className="aspect-video w-36 rounded-2xl bg-[#F4EBDD] object-cover shadow-sm sm:w-44"
                     />
                   </Link>
 

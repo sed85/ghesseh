@@ -164,7 +164,7 @@ export default function AudioPlayerPage() {
         {/* Cover & Title */}
         <div className="flex flex-col items-center text-center">
           <div
-            className={`relative h-64 w-64 overflow-hidden rounded-[28px] border-4 border-[#E8A33D]/70 shadow-2xl transition-transform duration-500 sm:h-72 sm:w-72 ${
+            className={`relative aspect-video w-full max-w-[420px] overflow-hidden rounded-[28px] border-4 border-[#E8A33D]/70 bg-[#F4EBDD] shadow-2xl transition-transform duration-500 ${
               playback.isPlaying && isCurrentActive ? 'scale-[1.02]' : ''
             }`}
           >
@@ -172,7 +172,7 @@ export default function AudioPlayerPage() {
               src={targetProduct.coverUrl}
               alt={targetProduct.title}
               draggable={false}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
             />
           </div>
 
@@ -187,6 +187,15 @@ export default function AudioPlayerPage() {
             راوی: {targetEpisode.narrator}
             {isPreview ? ' • حالت پیش‌نمایش ۳۰ ثانیه‌ای' : ''}
           </p>
+          {targetEpisode.audioUrl ? (
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-3 py-1 text-xs font-bold text-emerald-100">
+              پخش آنلاین فایل صوتی اصلی
+            </span>
+          ) : targetEpisode.mediaNote ? (
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#E8A33D]/25 px-3 py-1 text-xs font-bold text-[#FCE8C2]">
+              {targetEpisode.mediaNote}
+            </span>
+          ) : null}
         </div>
 
         {/* Progress Scrubber */}

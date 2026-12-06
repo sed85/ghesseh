@@ -24,6 +24,8 @@ export interface Episode {
   summary: string;
   narrator: string;
   melodySeed: number;
+  audioUrl?: string;
+  mediaNote?: string;
 }
 
 export interface Product {
@@ -35,6 +37,7 @@ export interface Product {
   summary: string;
   description: string;
   coverUrl: string;
+  teaserVideoUrl?: string;
   galleryUrls: string[];
   ageFrom: number;
   ageTo: number;

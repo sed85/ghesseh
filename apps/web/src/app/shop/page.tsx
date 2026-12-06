@@ -8,7 +8,7 @@ import { EmptyStateCard } from '@/components/PageStateViews';
 import { toPersianDigits } from '@/lib/format';
 
 type AgeFilter = 'all' | '2-6' | '3-7' | '5-10';
-type TypeFilter = 'all' | 'audio_pack' | 'free';
+type TypeFilter = 'all' | 'audio_pack' | 'course' | 'free';
 type SortOption = 'popular' | 'price_asc' | 'price_desc';
 
 export default function ShopPage() {
@@ -27,6 +27,7 @@ export default function ShopPage() {
         return false;
       }
       if (typeFilter === 'audio_pack' && p.type !== 'audio_pack') return false;
+      if (typeFilter === 'course' && p.type !== 'course') return false;
       if (typeFilter === 'free' && !p.isFree) return false;
       if (ageFilter === '2-6' && p.ageFrom > 4) return false;
       if (ageFilter === '3-7' && (p.ageTo < 3 || p.ageFrom > 6)) return false;
@@ -144,7 +145,8 @@ export default function ShopPage() {
           {(
             [
               ['all', 'همه'],
-              ['audio_pack', 'پک‌های صوتی'],
+              ['audio_pack', 'بسته‌های قصه'],
+              ['course', 'دوره‌های آموزشی'],
               ['free', 'فقط رایگان‌ها'],
             ] as [TypeFilter, string][]
           ).map(([val, label]) => (

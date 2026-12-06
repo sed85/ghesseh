@@ -54,7 +54,7 @@ export default function OrderStatusPage() {
             <img
               src={order.productCover}
               alt={order.productTitle}
-              className="h-20 w-20 rounded-2xl object-cover"
+              className="aspect-video w-32 rounded-2xl bg-[#F4EBDD] object-cover"
             />
             <div>
               <span className="text-xs font-bold text-[#6C5E56]">کد پیگیری: {order.code}</span>
