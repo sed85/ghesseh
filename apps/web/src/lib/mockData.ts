@@ -368,15 +368,15 @@ export const MOCK_FUTURE_TEASERS = [
   {
     id: 'future-course-1',
     title: 'دوره قصه‌گویی و هوش هیجانی والدین',
-    subtitle: '۸ جلسه ویدیویی و صوتی (در حال آماده‌سازی برای فاز آینده)',
-    badge: 'به‌زودی در فاز ۲',
+    subtitle: '۸ جلسه ویدیویی و صوتی (در حال آماده‌سازی برای خانواده‌ها)',
+    badge: 'به‌زودی',
     coverUrl: withBasePath('/images/cover-lantern.png'),
   },
   {
     id: 'future-book-1',
     title: 'کتاب تعاملی شب‌بخیر باغ انار',
     subtitle: 'داستان نوشتاری مصور داخل اپلیکیشن',
-    badge: 'به‌زودی در فاز ۲',
+    badge: 'به‌زودی',
     coverUrl: withBasePath('/images/cover-pomegranate.png'),
   },
 ];

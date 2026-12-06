@@ -164,9 +164,11 @@ export default function AuthPage() {
               ادامه
             </button>
 
-            <div className="space-y-2 rounded-2xl border border-dashed border-[#E7DCCB] bg-[#FBF6EE] p-3.5 text-xs">
-              <div className="font-bold text-[#1F5C4A]">سناریوهای آماده تست در پیش‌نمونه:</div>
-              <div className="flex flex-wrap gap-1.5">
+            <details className="rounded-2xl border border-dashed border-[#E7DCCB] bg-[#FBF6EE] p-3 text-xs">
+              <summary className="cursor-pointer font-bold text-[#1F5C4A]">
+                ورود سریع با شماره‌های نمونه (برای تست)
+              </summary>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => setMobileInput('۰۹۱۲۳۴۵۶۷۸۹')}
@@ -179,7 +181,7 @@ export default function AuthPage() {
                   onClick={() => setMobileInput('۰۹۱۲۰۰۰۱۱۲۲')}
                   className="rounded-xl bg-[#FFFDF9] px-2.5 py-1.5 font-bold text-[#2B2420] ring-1 ring-[#E7DCCB] hover:bg-[#F4EBDD]"
                 >
-                  پیش‌ساخته ادمین (۰۹۱۲۰۰۰۱۱۲۲)
+                  کاربر دوره حضوری (۰۹۱۲۰۰۰۱۱۲۲)
                 </button>
                 <button
                   type="button"
@@ -189,7 +191,7 @@ export default function AuthPage() {
                   کاربر جدید (۰۹۳۵۷۷۷۸۸۹۹)
                 </button>
               </div>
-            </div>
+            </details>
           </form>
         ) : null}
 
@@ -207,7 +209,7 @@ export default function AuthPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="حداقل ۶ کاراکتر (در پیش‌نمونه هر ۶ حرف دلخواه)"
+                  placeholder="حداقل ۶ کاراکتر"
                   className="min-h-[54px] w-full rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] pr-11 pl-4 text-sm outline-none focus:border-[#1F5C4A]"
                 />
               </div>
@@ -261,7 +263,7 @@ export default function AuthPage() {
           <form onSubmit={handleOtpVerify} className="mt-6 space-y-4">
             <div>
               <label className="mb-1.5 block text-sm font-bold text-[#2B2420]" htmlFor="otp-input">
-                کد تایید ۵ رقمی (کد آزمایشی: ۱۲۳۴۵)
+                کد تأیید ۵ رقمی پیامک‌شده را وارد کنید
               </label>
               <div className="relative">
                 <KeyRound className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6C5E56]" />
@@ -397,7 +399,7 @@ export default function AuthPage() {
             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6C5E56] hover:text-[#1F5C4A]"
           >
             <ShieldCheck className="h-4 w-4" />
-            <span>ورود جداگانه مدیران و پشتیبان‌ها (/admin)</span>
+            <span>ورود همکاران و پشتیبانی</span>
           </Link>
         </div>
       </div>

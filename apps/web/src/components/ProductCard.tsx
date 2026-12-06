@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Clock, Headphones, Lock, Play, Sparkles } from 'lucide-react';
+import { Clock, Headphones, Play, Sparkles } from 'lucide-react';
 import { formatDurationHuman, formatToman, toPersianDigits } from '@/lib/format';
 import { usePrototype } from '@/context/PrototypeContext';
 import type { Product } from '@/types/domain';
@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
           {product.isFree ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#1F5C4A] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
               <Sparkles className="h-3 w-3" />
-              <span>رایگان توسط ادمین</span>
+              <span>هدیه رایگان</span>
             </span>
           ) : owned ? (
             <span className="rounded-full bg-[#1F5C4A] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
@@ -87,8 +87,8 @@ export function ProductCard({ product }: { product: Product }) {
               href={`/p/${product.slug}`}
               className="inline-flex min-h-[48px] items-center gap-1.5 rounded-2xl bg-[#E8A33D] px-4 py-2 text-sm font-bold text-[#2B2420] shadow-sm transition hover:bg-[#d8942e]"
             >
-              {!product.isFree ? <Lock className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              <span>مشاهده</span>
+              <Play className="h-3.5 w-3.5" />
+              <span>{product.isFree ? 'شنیدن رایگان' : 'مشاهده و پیش‌نمایش'}</span>
             </Link>
           )}
         </div>

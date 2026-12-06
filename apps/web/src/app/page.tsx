@@ -152,6 +152,45 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Quick 3-Step Family Experience Strip */}
+      <section className="grid gap-4 sm:grid-cols-3">
+        <div className="rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 shadow-sm">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E5F0EC] text-sm font-extrabold text-[#1F5C4A]">
+              ۱
+            </span>
+            <h2 className="text-sm font-extrabold text-[#2B2420]">پیش‌نمایش ۳۰ ثانیه‌ای بشنوید</h2>
+          </div>
+          <p className="mt-2 text-xs leading-6 text-[#6C5E56]">
+            قبل از خرید هر مجموعه، صدای راوی و فضای قصه را رایگان امتحان کنید.
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 shadow-sm">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FDF2DD] text-sm font-extrabold text-[#8E5608]">
+              ۲
+            </span>
+            <h2 className="text-sm font-extrabold text-[#2B2420]">خرید آسان و دریافت دائمی</h2>
+          </div>
+          <p className="mt-2 text-xs leading-6 text-[#6C5E56]">
+            با یک کارت‌به‌کارت ساده و ارسال تصویر فیش، مجموعه برای همیشه به کتابخانه شما اضافه می‌شود.
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 shadow-sm">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E5F0EC] text-sm font-extrabold text-[#1F5C4A]">
+              ۳
+            </span>
+            <h2 className="text-sm font-extrabold text-[#2B2420]">پخش در فضای امن کودکانه</h2>
+          </div>
+          <p className="mt-2 text-xs leading-6 text-[#6C5E56]">
+            بدون تبلیغ و دکمه خرید؛ مناسب زمان خواب، بازی آرام و سفرهای خانوادگی.
+          </p>
+        </div>
+      </section>
+
       {/* Continue Listening Row */}
       {continueItems.length > 0 ? (
         <section className="space-y-4">
@@ -230,7 +269,7 @@ export default function HomePage() {
       {/* Free Story Row (Only products marked free by Admin) */}
       {freeStories.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="font-story text-2xl text-[#1F5C4A]">قصه‌های رایگان‌شده توسط ادمین</h2>
+          <h2 className="font-story text-2xl text-[#1F5C4A]">قصه‌های هدیه رایگان</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {freeStories.map((product) => (
               <ProductCard key={product.id} product={product} />
@@ -238,23 +277,43 @@ export default function HomePage() {
           </div>
         </section>
       ) : (
-        <section className="rounded-3xl border border-dashed border-[#D6C7B2] bg-[#FFFDF9]/80 p-5 text-sm text-[#6C5E56]">
-          <strong className="text-[#1F5C4A]">همه قصه‌ها به‌صورت پیش‌فرض پولی هستند:</strong> در حال
-          حاضر هیچ قصه‌ای رایگان نشده است؛ مدیر کل می‌تواند از بخش «محصولات و فایل‌ها» در{' '}
-          <Link href="/admin" className="font-bold text-[#1F5C4A] underline">
-            پنل ادمین
-          </Link>{' '}
-          هر قصه‌ای را به‌دلخواه رایگان کند.
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm">
+          <div className="space-y-1">
+            <h2 className="font-story text-xl text-[#1F5C4A]">
+              پیش‌نمایش رایگان برای انتخاب مطمئن‌تر
+            </h2>
+            <p className="text-sm text-[#6C5E56]">
+              در حال حاضر تمام مجموعه‌ها با پیش‌نمایش ۳۰ ثانیه‌ای رایگان قابل شنیدن هستند تا
+              پیش از خرید صدای راوی را بشنوید.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/p/adventures-of-turquoise-forest"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[#E8A33D] px-4 py-2 text-sm font-bold text-[#2B2420] shadow-sm transition hover:bg-[#d8942e]"
+            >
+              <Play className="h-4 w-4 fill-current" />
+              <span>شنیدن نمونه داستان</span>
+            </Link>
+            {role === 'owner' ? (
+              <Link
+                href="/admin"
+                className="inline-flex min-h-[44px] items-center rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] px-4 py-2 text-xs font-bold text-[#1F5C4A] hover:bg-[#F4EBDD]"
+              >
+                مدیریت رایگان‌ها در پنل
+              </Link>
+            ) : null}
+          </div>
         </section>
       )}
 
-      {/* Future Courses / Books Teaser (Phase 4 Preview Only) */}
+      {/* Future Courses / Books Teaser */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-story text-2xl text-[#2B2420]">دوره‌ها و کتاب‌های در راه</h2>
             <p className="mt-1 text-sm text-[#6C5E56]">
-              بخش‌های آتی پلتفرم در فازهای بعدی برای خانواده‌ها فعال خواهند شد
+              به‌زودی دوره‌های تربیتی والدین و کتاب‌های مصور کودکانه نیز به مجموعه اضافه می‌شوند
             </p>
           </div>
         </div>

@@ -12,6 +12,7 @@ import {
   Server,
   ShieldCheck,
   ShoppingBag,
+  Sliders,
   User,
   X,
 } from 'lucide-react';
@@ -39,6 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { role, setRole, resetDemoData, toasts, dismissToast, orders, showToast } = usePrototype();
   const [serverModalOpen, setServerModalOpen] = useState(false);
   const [serverUrlDraft, setServerUrlDraft] = useState('');
+  const [demoToolsOpen, setDemoToolsOpen] = useState(false);
 
   const openServerModal = () => {
     const bridge = getNativeBridge();
@@ -65,16 +67,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Prototype Control Strip (hidden inside Kids Mode to keep kids UI pure) */}
-      {!isKidsMode ? (
+      {/* Prototype Control Strip (collapsed by default for customer-friendly view; toggleable from footer or inside /admin) */}
+      {!isKidsMode && (demoToolsOpen || isAdminMode) ? (
         <div className="border-b border-[#E7DCCB] bg-[#2B2420] px-3 py-2 text-xs text-[#FBF6EE]">
           <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-[#E8A33D] px-2.5 py-0.5 font-bold text-[#2B2420]">
-                فاز ۰ • پیش‌نمونه تعاملی
+                ابزار پیش‌نمایش
               </span>
               <span className="hidden text-[#FBF6EE]/80 sm:inline">
-                داده‌های آزمایشی فعال است (بدون نیاز به سرور یا پرداخت واقعی)
+                تغییر سریع نقش کاربری و دسترسی به پنل مدیریت
               </span>
             </div>
 
@@ -121,12 +123,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={resetDemoData}
-                title="بازنشانی داده‌های آزمایشی"
+                title="بازنشانی داده‌ها"
                 className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-white/80 transition hover:bg-white/20 hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">بازنشانی</span>
               </button>
+
+              {!isAdminMode ? (
+                <button
+                  type="button"
+                  onClick={() => setDemoToolsOpen(false)}
+                  title="بستن نوار ابزار"
+                  aria-label="بستن نوار ابزار"
+                  className="inline-flex items-center justify-center rounded-lg bg-white/10 p-1 text-white/80 transition hover:bg-white/20 hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              ) : null}
             </div>
           </div>
         </div>
@@ -244,11 +258,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
             <div className="rounded-2xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 text-xs leading-6 text-[#6C5E56]">
-              <strong className="block text-sm text-[#1F5C4A]">یادآوری امنیت محتوا و پرداخت</strong>
-              فایل‌های صوتی بدون لینک دانلود مستقیم و به‌صورت رمزگذاری‌شده پخش می‌شوند؛ البته
-              هیچ سامانه وبی مانع ضبط صدا از بلندگو نمی‌شود. پرداخت در نسخه اولیه به‌صورت
-              کارت‌به‌کارت با بررسی انسانی ادمین انجام می‌گردد.
+              <strong className="block text-sm text-[#1F5C4A]">خرید مطمئن و دسترسی همیشگی</strong>
+              تمامی قصه‌ها بدون تبلیغات و با پخش مستقیم در مرورگر ارائه می‌شوند. پس از ثبت و تأیید
+              کارت‌به‌کارت، دسترسی دائمی به مجموعه در حساب کاربری و فضای کودک شما فعال می‌شود.
             </div>
+          </div>
+
+          <div className="mx-auto mt-6 flex max-w-[1200px] flex-wrap items-center justify-between gap-3 border-t border-[#E7DCCB] pt-4 text-xs text-[#6C5E56]">
+            <span>© آوای قصه — قصه‌های صوتی امن برای کودکان و خانواده‌ها</span>
+            <button
+              type="button"
+              onClick={() => setDemoToolsOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7DCCB] bg-[#FFFDF9] px-3 py-1.5 font-bold text-[#6C5E56] transition hover:bg-[#F4EBDD] hover:text-[#1F5C4A]"
+            >
+              <Sliders className="h-3.5 w-3.5" />
+              <span>{demoToolsOpen ? 'بستن ابزار دمو و نقش‌ها' : 'ابزار دمو و تغییر نقش'}</span>
+            </button>
           </div>
         </footer>
       ) : null}

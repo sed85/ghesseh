@@ -367,7 +367,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
         mobile: mobile ? normalizeIranMobile(mobile) : prev.mobile,
         name: name?.trim() ? name.trim() : prev.name,
       }));
-      showToast('ورود آزمایشی با موفقیت انجام شد.', 'success');
+      showToast('خوش آمدید! ورود با موفقیت انجام شد.', 'success');
     },
     [showToast],
   );

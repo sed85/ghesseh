@@ -371,7 +371,7 @@ export default function AccountPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setPasswordModalOpen(false);
-                showToast('رمز عبور جدید در پیش‌نمونه ثبت شد.', 'success');
+                showToast('رمز عبور جدید با موفقیت ثبت شد.', 'success');
               }}
               className="mt-4 space-y-3"
             >

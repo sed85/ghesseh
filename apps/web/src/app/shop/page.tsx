@@ -1,21 +1,15 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Filter, Search, SlidersHorizontal } from 'lucide-react';
+import { Filter, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { usePrototype } from '@/context/PrototypeContext';
 import { ProductCard } from '@/components/ProductCard';
-import {
-  EmptyStateCard,
-  ErrorStateCard,
-  OfflineNoticeBanner,
-  StoryCardSkeleton,
-} from '@/components/PageStateViews';
+import { EmptyStateCard } from '@/components/PageStateViews';
 import { toPersianDigits } from '@/lib/format';
 
 type AgeFilter = 'all' | '2-6' | '3-7' | '5-10';
 type TypeFilter = 'all' | 'audio_pack' | 'free';
 type SortOption = 'popular' | 'price_asc' | 'price_desc';
-type PreviewViewState = 'ready' | 'loading' | 'empty' | 'error' | 'offline';
 
 export default function ShopPage() {
   const { products } = usePrototype();
@@ -23,7 +17,8 @@ export default function ShopPage() {
   const [ageFilter, setAgeFilter] = useState<AgeFilter>('all');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('popular');
-  const [viewState, setViewState] = useState<PreviewViewState>('ready');
+
+  const hasActiveFilters = Boolean(query.trim()) || ageFilter !== 'all' || typeFilter !== 'all';
 
   const filtered = useMemo(() => {
     const q = query.trim();
@@ -54,39 +49,26 @@ export default function ShopPage() {
         <div>
           <h1 className="font-story text-3xl text-[#1F5C4A]">فروشگاه قصه‌های صوتی</h1>
           <p className="mt-1 text-sm text-[#6C5E56]">
-            {toPersianDigits(products.length)} محصول منتشرشده با دسترسی دائمی و پیش‌نمایش رایگان
+            {toPersianDigits(filtered.length)} از {toPersianDigits(products.length)} مجموعه قصه با
+            دسترسی دائمی و پیش‌نمایش رایگان ۳۰ ثانیه‌ای
           </p>
         </div>
 
-        {/* UI State Preview Switcher for Prototype Verification */}
-        <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#E7DCCB] bg-[#FFFDF9] p-1.5 text-xs">
-          <span className="px-2 font-bold text-[#6C5E56]">پیش‌نمایش وضعیت صفحه:</span>
-          {(
-            [
-              ['ready', 'عادی'],
-              ['loading', 'بارگذاری'],
-              ['empty', 'خالی'],
-              ['error', 'خطا'],
-              ['offline', 'آفلاین'],
-            ] as [PreviewViewState, string][]
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setViewState(key)}
-              className={`rounded-xl px-2.5 py-1.5 font-bold transition ${
-                viewState === key
-                  ? 'bg-[#1F5C4A] text-white'
-                  : 'text-[#6C5E56] hover:bg-[#F4EBDD]'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {hasActiveFilters ? (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setAgeFilter('all');
+              setTypeFilter('all');
+            }}
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-2xl border border-[#E7DCCB] bg-[#FFFDF9] px-4 py-2 text-xs font-bold text-[#1F5C4A] transition hover:bg-[#F4EBDD]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>پاک کردن فیلترها</span>
+          </button>
+        ) : null}
       </div>
-
-      {viewState === 'offline' ? <OfflineNoticeBanner /> : null}
 
       {/* Filters Bar */}
       <div className="space-y-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 shadow-sm">
@@ -182,16 +164,8 @@ export default function ShopPage() {
         </div>
       </div>
 
-      {/* Content Area by State */}
-      {viewState === 'loading' ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <StoryCardSkeleton key={i} />
-          ))}
-        </div>
-      ) : viewState === 'error' ? (
-        <ErrorStateCard onRetry={() => setViewState('ready')} />
-      ) : viewState === 'empty' || filtered.length === 0 ? (
+      {/* Product Grid */}
+      {filtered.length === 0 ? (
         <EmptyStateCard
           title="قصه‌ای با این فیلتر پیدا نشد"
           description="فیلترهای جستجو یا رده سنی را تغییر دهید تا تمام پک‌های قصه صوتی نمایش داده شوند."
@@ -200,7 +174,6 @@ export default function ShopPage() {
             setQuery('');
             setAgeFilter('all');
             setTypeFilter('all');
-            setViewState('ready');
           }}
         />
       ) : (
