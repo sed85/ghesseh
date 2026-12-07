@@ -4,10 +4,14 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  BookOpenText,
   ChevronLeft,
   ChevronRight,
+  FolderKanban,
+  GraduationCap,
   Headphones,
   MessageCircle,
+  Package,
   Play,
   Send,
   ShieldCheck,
@@ -15,8 +19,12 @@ import {
 } from 'lucide-react';
 import { usePrototype } from '@/context/PrototypeContext';
 import { ProductCard } from '@/components/ProductCard';
-import { MOCK_FUTURE_TEASERS } from '@/lib/mockData';
-import { formatDurationClock, toPersianDigits } from '@/lib/format';
+import {
+  EDUCATIONAL_TOPICS,
+  MOCK_FUTURE_TEASERS,
+  PRODUCT_CATEGORIES,
+} from '@/lib/mockData';
+import { formatDurationClock, formatToman, toPersianDigits } from '@/lib/format';
 import { withBasePath } from '@/lib/serverConfig';
 
 const HERO_SLIDES = [
@@ -49,9 +57,16 @@ const HERO_SLIDES = [
 export default function HomePage() {
   const { role, products, ownedProductIds, progressMap, playEpisode, bankSettings } = usePrototype();
   const [slideIdx, setSlideIdx] = useState(0);
+  const [selectedTopic, setSelectedTopic] = useState<string>('all');
 
   const slide = HERO_SLIDES[slideIdx];
-  const paidPacks = products.filter((p) => !p.isFree);
+  const singleStories = products.filter((p) => p.category === 'stories');
+  const filteredStories =
+    selectedTopic === 'all'
+      ? singleStories
+      : singleStories.filter((p) => p.topic === selectedTopic);
+  const bundleProduct = products.find((p) => p.category === 'bundle');
+  const courseProducts = products.filter((p) => p.category === 'courses' || p.isFree);
   const freeStories = products.filter((p) => p.isFree);
 
   // Build continue listening items for authenticated users
@@ -212,7 +227,7 @@ export default function HomePage() {
                   <img
                     src={product.coverUrl}
                     alt={product.title}
-                    className="h-20 w-20 shrink-0 rounded-2xl object-cover"
+                    className="aspect-video w-32 shrink-0 rounded-2xl bg-[#F4EBDD] object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <span className="text-xs font-bold text-[#E8A33D]">{product.title}</span>
@@ -241,71 +256,205 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      {/* Story Packs Grid */}
+      {/* Categories Directory */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <FolderKanban className="h-6 w-6 text-[#1F5C4A]" />
+            <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">دسته‌بندی‌های فروشگاه</h2>
+          </div>
+          <Link href="/shop" className="text-sm font-bold text-[#1F5C4A] hover:underline">
+            مشاهده همه محصولات ({toPersianDigits(products.length)})
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {PRODUCT_CATEGORIES.map((cat) => {
+            const count = products.filter((p) => p.category === cat.id).length;
+            const href =
+              cat.id === 'bundle'
+                ? '/p/ten-stories-around-the-world'
+                : `/shop?category=${cat.id}`;
+            const Icon =
+              cat.id === 'stories'
+                ? Headphones
+                : cat.id === 'bundle'
+                  ? Package
+                  : GraduationCap;
+            const accent =
+              cat.id === 'bundle'
+                ? 'border-[#E8A33D] bg-[#FDF2DD]/75'
+                : 'border-[#E7DCCB] bg-[#FFFDF9]';
+
+            return (
+              <Link
+                key={cat.id}
+                href={href}
+                className={`group flex flex-col justify-between rounded-3xl border p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${accent}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1F5C4A] text-white">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#1F5C4A] ring-1 ring-[#E7DCCB]">
+                      {cat.badge}
+                    </span>
+                  </div>
+                  <h3 className="font-story mt-3.5 text-xl text-[#2B2420] group-hover:text-[#1F5C4A]">
+                    {cat.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-6 text-[#6C5E56]">{cat.subtitle}</p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-[#E7DCCB]/70 pt-3 text-xs font-bold text-[#1F5C4A]">
+                  <span>{toPersianDigits(count)} عنوان موجود</span>
+                  <span className="inline-flex items-center gap-1">
+                    <span>مشاهده دسته</span>
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Story Packs Grid -> 10 Individual Stories with Dedicated Posters */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">بسته‌های قصه صوتی</h2>
+            <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">
+              قصه‌های صوتی کودکانه (هر قصه ۵۰٬۰۰۰ تومان)
+            </h2>
             <p className="mt-1 text-sm text-[#6C5E56]">
-              هر پک شامل چندین قسمت داستان صوتی با پیش‌نمایش رایگان ۳۰ ثانیه‌ای است
+              هر قصه دارای پوستر اختصاصی، فایل کامل داستان و بخش «سخنی با والدین و سوالات» است
             </p>
           </div>
           <Link
-            href="/shop"
+            href="/shop?category=stories"
             className="inline-flex min-h-[44px] items-center gap-1 rounded-2xl border border-[#E7DCCB] bg-[#FFFDF9] px-4 py-2 text-sm font-bold text-[#1F5C4A] transition hover:bg-[#F4EBDD]"
           >
-            <span>همه محصولات</span>
+            <span>همه قصه‌ها</span>
             <ArrowLeft className="h-4 w-4" />
           </Link>
         </div>
 
+        {/* Topic Filter Bar */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedTopic('all')}
+            className={`min-h-[38px] rounded-full border px-4 py-1 text-xs font-bold transition ${
+              selectedTopic === 'all'
+                ? 'border-[#1F5C4A] bg-[#1F5C4A] text-white'
+                : 'border-[#E7DCCB] bg-[#FFFDF9] text-[#6C5E56] hover:bg-[#F4EBDD]'
+            }`}
+          >
+            همه قصه‌ها ({toPersianDigits(singleStories.length)})
+          </button>
+          {EDUCATIONAL_TOPICS.filter((t) => t !== 'آموزش قصه‌گویی').map((topic) => (
+            <button
+              key={topic}
+              type="button"
+              onClick={() => setSelectedTopic(topic)}
+              className={`min-h-[38px] rounded-full border px-3.5 py-1 text-xs font-bold transition ${
+                selectedTopic === topic
+                  ? 'border-[#1F5C4A] bg-[#E5F0EC] text-[#1F5C4A]'
+                  : 'border-[#E7DCCB] bg-[#FFFDF9] text-[#6C5E56] hover:bg-[#F4EBDD]'
+              }`}
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {paidPacks.map((product) => (
+          {filteredStories.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
 
-      {/* Free Story Row (Only products marked free by Admin) */}
-      {freeStories.length > 0 ? (
+      {/* Featured Economic Bundle Card */}
+      {bundleProduct ? (
+        <section className="overflow-hidden rounded-[28px] border-2 border-[#E8A33D] bg-gradient-to-bl from-[#FFFDF9] via-[#FDF6E7] to-[#FDF2DD] p-6 shadow-md sm:p-8">
+          <div className="grid items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="aspect-video overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#F4EBDD] shadow-sm">
+                <img
+                  src={bundleProduct.coverUrl}
+                  alt={bundleProduct.title}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
+            <div className="space-y-3 lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#E8A33D] px-3 py-1 text-xs font-extrabold text-[#2B2420]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>پیشنهاد اقتصادی • ۸۰٪ صرفه‌جویی</span>
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#E5F0EC] px-3 py-1 text-xs font-bold text-[#1F5C4A]">
+                  <BookOpenText className="h-3.5 w-3.5" />
+                  <span>شامل فایل کتاب PDF</span>
+                </span>
+              </div>
+
+              <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">
+                {bundleProduct.title}
+              </h2>
+              <p className="text-sm leading-7 text-[#6C5E56]">{bundleProduct.summary}</p>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E7DCCB] pt-4">
+                <div>
+                  <span className="block text-xs text-[#6C5E56] line-through">
+                    {formatToman(bundleProduct.compareAtPriceRial ?? 5_000_000)} (مجموع خرید تکی)
+                  </span>
+                  <span className="text-2xl font-extrabold text-[#1F5C4A]">
+                    {formatToman(bundleProduct.priceRial)}
+                  </span>
+                </div>
+
+                <Link
+                  href={`/p/${bundleProduct.slug}`}
+                  className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-[#1F5C4A] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#164437]"
+                >
+                  <span>مشاهده بسته کامل و تیزر</span>
+                  <ArrowLeft className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Free Courses Row */}
+      {courseProducts.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="font-story text-2xl text-[#1F5C4A]">دوره‌ها و قصه‌های هدیه رایگان</h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">
+                دوره‌های آموزشی رایگان والدین
+              </h2>
+              <p className="mt-1 text-sm text-[#6C5E56]">
+                آموزش کاربردی اصول قصه‌گویی اثرگذار برای والدین و مربیان کودک
+              </p>
+            </div>
+            <Link
+              href="/shop?category=courses"
+              className="text-sm font-bold text-[#1F5C4A] hover:underline"
+            >
+              همه دوره‌ها
+            </Link>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {freeStories.map((product) => (
+            {courseProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </section>
-      ) : (
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm">
-          <div className="space-y-1">
-            <h2 className="font-story text-xl text-[#1F5C4A]">
-              پیش‌نمایش رایگان برای انتخاب مطمئن‌تر
-            </h2>
-            <p className="text-sm text-[#6C5E56]">
-              در حال حاضر تمام مجموعه‌ها با پیش‌نمایش ۳۰ ثانیه‌ای رایگان قابل شنیدن هستند تا
-              پیش از خرید صدای راوی را بشنوید.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/p/ten-stories-around-the-world"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[#E8A33D] px-4 py-2 text-sm font-bold text-[#2B2420] shadow-sm transition hover:bg-[#d8942e]"
-            >
-              <Play className="h-4 w-4 fill-current" />
-              <span>شنیدن نمونه داستان</span>
-            </Link>
-            {role === 'owner' ? (
-              <Link
-                href="/admin"
-                className="inline-flex min-h-[44px] items-center rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] px-4 py-2 text-xs font-bold text-[#1F5C4A] hover:bg-[#F4EBDD]"
-              >
-                مدیریت رایگان‌ها در پنل
-              </Link>
-            ) : null}
-          </div>
-        </section>
-      )}
+      ) : null}
 
       {/* Future Courses / Books Teaser */}
       <section className="space-y-4">
@@ -326,7 +475,7 @@ export default function HomePage() {
               <img
                 src={teaser.coverUrl}
                 alt={teaser.title}
-                className="h-20 w-20 shrink-0 rounded-2xl object-cover opacity-90"
+                className="aspect-video w-32 shrink-0 rounded-2xl object-cover opacity-95"
               />
               <div className="min-w-0 flex-1">
                 <span className="inline-block rounded-full bg-[#FDF2DD] px-2.5 py-0.5 text-xs font-bold text-[#8E5608]">

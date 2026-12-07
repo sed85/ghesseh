@@ -196,7 +196,12 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       if (prod.isFree && role !== 'guest') return true;
       if (role === 'owner') return true;
       if (role === 'guest') return false;
-      return ownedProductIds.includes(productId);
+      if (ownedProductIds.includes(productId)) return true;
+      return products.some(
+        (bundle) =>
+          ownedProductIds.includes(bundle.id) &&
+          bundle.bundleIncludesIds?.includes(productId),
+      );
     },
     [ownedProductIds, products, role],
   );

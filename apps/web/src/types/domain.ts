@@ -2,6 +2,15 @@ export type Role = 'guest' | 'user' | 'support' | 'owner';
 
 export type ProductType = 'audio_pack' | 'single_audio' | 'course' | 'book' | 'bundle';
 
+export type ProductCategory = 'stories' | 'bundle' | 'courses';
+
+export interface CategoryInfo {
+  id: ProductCategory;
+  title: string;
+  subtitle: string;
+  badge: string;
+}
+
 export type ProductStatus = 'draft' | 'published' | 'archived';
 
 export type OrderStatus =
@@ -32,6 +41,8 @@ export interface Product {
   id: string;
   slug: string;
   type: ProductType;
+  category: ProductCategory;
+  topic: string;
   title: string;
   subtitle: string;
   summary: string;
@@ -49,6 +60,7 @@ export interface Product {
   tags: string[];
   kidsCardColor: 'turquoise' | 'peach' | 'lemon';
   comingSoon?: boolean;
+  bundleIncludesIds?: string[];
   episodes: Episode[];
 }
 

@@ -116,12 +116,22 @@ export default function ProductDetailsPage() {
         <div className="flex flex-col justify-between space-y-6 lg:col-span-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#FDF2DD] px-3 py-1 text-xs font-bold text-[#8E5608]">
+                {product.category === 'stories'
+                  ? 'قصه صوتی کودکانه'
+                  : product.category === 'bundle'
+                    ? 'بسته کامل + PDF'
+                    : 'دوره آموزشی والدین'}
+              </span>
               <span className="rounded-full bg-[#E5F0EC] px-3 py-1 text-xs font-bold text-[#1F5C4A]">
+                {product.topic}
+              </span>
+              <span className="rounded-full bg-[#F4EBDD] px-3 py-1 text-xs font-bold text-[#2B2420]">
                 رده سنی {toPersianDigits(product.ageFrom)} تا {toPersianDigits(product.ageTo)} سال
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F4EBDD] px-3 py-1 text-xs font-bold text-[#2B2420]">
                 <Headphones className="h-3.5 w-3.5 text-[#1F5C4A]" />
-                {toPersianDigits(product.episodes.length)} قصه
+                {toPersianDigits(product.episodes.length)} بخش
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F4EBDD] px-3 py-1 text-xs font-bold text-[#2B2420]">
                 <Clock className="h-3.5 w-3.5 text-[#E8A33D]" />
@@ -381,6 +391,30 @@ export default function ProductDetailsPage() {
           })}
         </div>
       </section>
+
+      {/* Bundle Upsell Banner on Individual Story Pages */}
+      {product.category === 'stories' && !owned ? (
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border-2 border-[#E8A33D] bg-[#FDF2DD]/75 p-5 shadow-sm">
+          <div className="space-y-1">
+            <span className="inline-block rounded-full bg-[#E8A33D] px-2.5 py-0.5 text-xs font-extrabold text-[#2B2420]">
+              پیشنهاد ویژه • ۸۰٪ صرفه‌جویی
+            </span>
+            <h2 className="font-story text-xl text-[#1F5C4A]">
+              دریافت هر ۱۰ قصه + کتاب PDF با ۱۰۰٬۰۰۰ تومان به‌جای ۵۰۰٬۰۰۰ تومان
+            </h2>
+            <p className="text-xs leading-6 text-[#6C5E56]">
+              با خرید «بسته کامل ده قصه از گوشه گوشه دنیا»، هر ۱۰ قصه جداگانه، هر ۱۰ فایل سخنی با
+              والدین و کتاب متنی PDF همزمان برایتان فعال می‌شود.
+            </p>
+          </div>
+          <Link
+            href="/p/ten-stories-around-the-world"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl bg-[#1F5C4A] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#164437]"
+          >
+            <span>مشاهده بسته کامل (۱۰۰٬۰۰۰ تومان)</span>
+          </Link>
+        </section>
+      ) : null}
     </div>
   );
 }
