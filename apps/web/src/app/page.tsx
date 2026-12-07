@@ -37,12 +37,12 @@ const HERO_SLIDES = [
     image: withBasePath('/media/cover-ten-stories.jpg'),
   },
   {
-    badge: 'هدیه رایگان برای والدین و مربیان',
-    title: 'دوره رایگان: چرا قصه‌گویی، چگونه قصه‌گویی؟',
-    desc: '۷ بخش آموزشی کوتاه و کاربردی با تدریس طه رئیسیان درباره اصول انتخاب قصه، لحن روایت و ارتباط عمیق با کودک.',
-    ctaLabel: 'شنیدن دوره رایگان',
+    badge: 'دوره آموزشی والدین و مربیان',
+    title: 'دوره آموزش قصه‌گویی: چرا و چگونه قصه بگوییم؟',
+    desc: '۷ قسمت آموزشی کوتاه و کاربردی با تدریس طه رئیسیان درباره اصول انتخاب قصه، لحن روایت و ارتباط عمیق با کودک.',
+    ctaLabel: 'مشاهده دوره قصه‌گویی (۵۰٬۰۰۰ تومان)',
     ctaHref: '/p/why-and-how-storytelling-course',
-    image: withBasePath('/images/cover-lantern.png'),
+    image: withBasePath('/media/posters/poster-course.svg'),
   },
   {
     badge: 'فضای امن کودک بدون قیمت و دکمه خرید',
@@ -107,11 +107,11 @@ export default function HomePage() {
                 <ArrowLeft className="h-4 w-4" />
               </Link>
               <Link
-                href={freeStories[0] ? `/p/${freeStories[0].slug}` : '/p/ten-stories-around-the-world'}
+                href={freeStories[0] ? `/p/${freeStories[0].slug}` : '/p/why-and-how-storytelling-course'}
                 className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
               >
                 <Play className="h-4 w-4 fill-current" />
-                <span>{freeStories[0] ? 'شنیدن دوره رایگان قصه‌گویی' : 'شنیدن پیش‌نمایش قصه'}</span>
+                <span>{freeStories[0] ? 'شنیدن اثر رایگان' : 'پیش‌نمایش دوره قصه‌گویی'}</span>
               </Link>
             </div>
           </div>
@@ -435,7 +435,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="font-story text-2xl text-[#1F5C4A] sm:text-3xl">
-                دوره‌های آموزشی رایگان والدین
+                دوره‌های آموزشی والدین و مربیان
               </h2>
               <p className="mt-1 text-sm text-[#6C5E56]">
                 آموزش کاربردی اصول قصه‌گویی اثرگذار برای والدین و مربیان کودک

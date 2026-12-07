@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
       ? 'قصه + سخنی با والدین'
       : product.type === 'bundle'
         ? '۱۰ قصه + ۱۰ فایل والدین + PDF'
-        : `${toPersianDigits(product.episodes.length)} بخش آموزشی`;
+        : `${toPersianDigits(product.episodes.length)} قسمت آموزشی`;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-3.5 shadow-[0_6px_24px_rgba(43,36,32,0.05)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(31,92,74,0.12)]">

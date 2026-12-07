@@ -29,7 +29,7 @@ export const PRODUCT_CATEGORIES: CategoryInfo[] = [
     id: 'courses',
     title: 'دوره‌های آموزشی والدین',
     subtitle: 'آموزش اصول و تکنیک‌های قصه‌گویی اثرگذار برای والدین و مربیان',
-    badge: 'رایگان',
+    badge: '۷ قسمت • ۵۰٬۰۰۰ تومان',
   },
 ];
 
@@ -238,7 +238,7 @@ const SINGLE_STORY_PRODUCTS: Product[] = SINGLE_STORY_DEFINITIONS.map((def) => {
     {
       id: storyEpId,
       productId: def.id,
-      title: `${def.title} (فایل کامل داستان)`,
+      title: `${def.title} (قصه کامل)`,
       sortOrder: 1,
       durationSec: def.storyDurationSec,
       isPreview: true,
@@ -367,12 +367,12 @@ const COURSE_PRODUCT: Product = {
   type: 'course',
   category: 'courses',
   topic: 'آموزش قصه‌گویی',
-  title: 'دوره رایگان آموزش قصه‌گویی (چرا و چگونه قصه بگوییم؟)',
-  subtitle: '۷ بخش آموزشی رایگان برای والدین و مربیان — مدرس: طه رئیسیان',
+  title: 'دوره آموزش قصه‌گویی (چرا و چگونه قصه بگوییم؟)',
+  subtitle: '۷ قسمت آموزشی کاربردی برای والدین و مربیان — مدرس: طه رئیسیان',
   summary:
     'چرا قصه‌گویی مهم است و چگونه با لحن، ریتم و تخیل درست برای کودکان قصه‌گویی اثرگذار داشته باشیم.',
   description:
-    'این دوره آموزشی با تدریس طه رئیسیان (آقای قصه‌گو) به‌صورت رایگان توسط مدیریت برای خانواده‌ها و مربیان منتشر شده است. در ۷ بخش صوتی، اصول کلیدی انتخاب قصه، لحن روایت، زمان مناسب قصه‌گویی و نقش قصه در تربیت غیرمستقیم آموزش داده می‌شود.',
+    'این دوره آموزشی با تدریس طه رئیسیان (آقای قصه‌گو) ویژه والدین و مربیان تهیه شده است. در ۷ قسمت صوتی، اصول کلیدی انتخاب قصه، لحن روایت، زمان مناسب قصه‌گویی و نقش قصه در تربیت غیرمستقیم آموزش داده می‌شود.',
   coverUrl: '/media/posters/poster-course.svg',
   galleryUrls: [
     '/media/posters/poster-course.svg',
@@ -382,17 +382,17 @@ const COURSE_PRODUCT: Product = {
   ],
   ageFrom: 3,
   ageTo: 12,
-  priceRial: 0,
-  isFree: true,
+  priceRial: 500_000, // 50,000 Toman
+  isFree: false,
   status: 'published',
   sortOrder: 12,
-  tags: ['دوره آموزشی', 'آموزش قصه‌گویی', 'رایگان', 'والدین و مربیان'],
+  tags: ['دوره آموزشی', 'آموزش قصه‌گویی', 'والدین و مربیان', 'طه رئیسیان'],
   kidsCardColor: 'peach',
   episodes: [
     {
       id: 'ep-course-1',
       productId: 'prod-storytelling-course',
-      title: 'چرا قصه‌گویی، چگونه قصه‌گویی؟ — بخش ۱',
+      title: 'چرا قصه‌گویی برای کودک حیاتی است؟',
       sortOrder: 1,
       durationSec: 379,
       isPreview: true,
@@ -404,10 +404,10 @@ const COURSE_PRODUCT: Product = {
     {
       id: 'ep-course-2',
       productId: 'prod-storytelling-course',
-      title: 'چرا قصه‌گویی، چگونه قصه‌گویی؟ — بخش ۲',
+      title: 'اصول برقراری ارتباط گرم هنگام روایت',
       sortOrder: 2,
       durationSec: 307,
-      isPreview: true,
+      isPreview: false,
       summary: 'اصول برقراری ارتباط گرم با کودک هنگام روایت داستان.',
       narrator: 'طه رئیسیان',
       melodySeed: 1,
@@ -416,10 +416,10 @@ const COURSE_PRODUCT: Product = {
     {
       id: 'ep-course-3',
       productId: 'prod-storytelling-course',
-      title: 'چرا قصه‌گویی، چگونه قصه‌گویی؟ — بخش ۳',
+      title: 'فضاسازی، ریتم صدا و پرورش تخیل',
       sortOrder: 3,
       durationSec: 328,
-      isPreview: true,
+      isPreview: false,
       summary: 'چگونگی فضاسازی، ریتم صدا و درگیر کردن تخیل شنونده.',
       narrator: 'طه رئیسیان',
       melodySeed: 2,
@@ -428,10 +428,10 @@ const COURSE_PRODUCT: Product = {
     {
       id: 'ep-course-4',
       productId: 'prod-storytelling-course',
-      title: 'چرا قصه‌گویی، چگونه قصه‌گویی؟ — بخش ۴',
+      title: 'انتخاب قصه متناسب با سن و نیاز کودک',
       sortOrder: 4,
       durationSec: 297,
-      isPreview: true,
+      isPreview: false,
       summary: 'انتخاب قصه متناسب با سن و نیاز تربیتی کودک.',
       narrator: 'طه رئیسیان',
       melodySeed: 0,
@@ -440,10 +440,10 @@ const COURSE_PRODUCT: Product = {
     {
       id: 'ep-course-5',
       productId: 'prod-storytelling-course',
-      title: 'چرا قصه‌گویی، چگونه قصه‌گویی؟ — بخش ۵',
+      title: 'پرسش‌گری و گفت‌وگوی سازنده پس از قصه',
       sortOrder: 5,
       durationSec: 246,
-      isPreview: true,
+      isPreview: false,
       summary: 'پرسش‌گری و گفت‌وگوی سازنده پس از پایان داستان.',
       narrator: 'طه رئیسیان',
       melodySeed: 1,
@@ -452,10 +452,10 @@ const COURSE_PRODUCT: Product = {
     {
       id: 'ep-course-6',
       productId: 'prod-storytelling-course',
-      title: 'چرا قصه‌گویی، چگونه قصه‌گویی؟ — بخش ۶',
+      title: 'تکنیک‌های کاربردی قصه‌گویی در خانه',
       sortOrder: 6,
       durationSec: 274,
-      isPreview: true,
+      isPreview: false,
       summary: 'جمع‌بندی تکنیک‌های کاربردی قصه‌گویی روزانه در خانه.',
       narrator: 'طه رئیسیان',
       melodySeed: 2,
@@ -464,10 +464,10 @@ const COURSE_PRODUCT: Product = {
     {
       id: 'ep-course-7',
       productId: 'prod-storytelling-course',
-      title: 'نکات مهم و کاربردی: چگونه قصه بگویم؟',
+      title: 'نکات کلیدی و اجرایی «چگونه قصه بگویم؟»',
       sortOrder: 7,
       durationSec: 340,
-      isPreview: true,
+      isPreview: false,
       summary: 'جمع‌بندی نهایی و نکات اجرایی برای والدین قصه‌گو.',
       narrator: 'طه رئیسیان',
       melodySeed: 0,
@@ -555,16 +555,7 @@ export const INITIAL_SESSIONS: UserSession[] = [
 
 export const INITIAL_OWNED_PRODUCT_IDS: string[] = [];
 
-export const INITIAL_PROGRESS: Record<string, ListeningProgressItem> = {
-  'ep-course-1': {
-    episodeId: 'ep-course-1',
-    productId: 'prod-storytelling-course',
-    positionSec: 120,
-    listenedSec: 120,
-    completed: false,
-    updatedAt: '2026-12-06T12:15:00Z',
-  },
-};
+export const INITIAL_PROGRESS: Record<string, ListeningProgressItem> = {};
 
 export const INITIAL_ORDERS: Order[] = ([
   {

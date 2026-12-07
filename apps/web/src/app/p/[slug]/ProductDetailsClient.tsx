@@ -131,7 +131,7 @@ export default function ProductDetailsPage() {
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F4EBDD] px-3 py-1 text-xs font-bold text-[#2B2420]">
                 <Headphones className="h-3.5 w-3.5 text-[#1F5C4A]" />
-                {toPersianDigits(product.episodes.length)} بخش
+                {toPersianDigits(product.episodes.length)} قسمت
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F4EBDD] px-3 py-1 text-xs font-bold text-[#2B2420]">
                 <Clock className="h-3.5 w-3.5 text-[#E8A33D]" />
@@ -298,9 +298,9 @@ export default function ProductDetailsPage() {
 
       {/* Episode List */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-story text-2xl text-[#1F5C4A]">
-            فهرست قسمت‌های مجموعه ({toPersianDigits(product.episodes.length)} بخش)
+            فهرست قسمت‌های مجموعه ({toPersianDigits(product.episodes.length)} قسمت)
           </h2>
         </div>
 
@@ -312,21 +312,18 @@ export default function ProductDetailsPage() {
             return (
               <div
                 key={ep.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 shadow-sm transition hover:border-[#1F5C4A]/40"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-4 shadow-sm transition hover:border-[#1F5C4A]/40 hover:shadow-md"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3.5">
                   <div
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-base font-extrabold ${
+                    className={`flex h-12 min-w-[76px] shrink-0 items-center justify-center gap-1 rounded-2xl px-2.5 text-xs font-extrabold ${
                       canPlayFull || canPreview
                         ? 'bg-[#E5F0EC] text-[#1F5C4A]'
                         : 'bg-[#F4EBDD] text-[#6C5E56]'
                     }`}
                   >
-                    {canPlayFull || canPreview ? (
-                      toPersianDigits(ep.sortOrder)
-                    ) : (
-                      <Lock className="h-5 w-5" />
-                    )}
+                    {!(canPlayFull || canPreview) ? <Lock className="h-3.5 w-3.5 shrink-0" /> : null}
+                    <span>قسمت {toPersianDigits(ep.sortOrder)}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -338,23 +335,15 @@ export default function ProductDetailsPage() {
                       ) : null}
                     </div>
                     <p className="mt-0.5 text-xs leading-6 text-[#6C5E56]">
-                      {ep.summary} • راوی: {ep.narrator}
-                      {ep.audioUrl ? (
-                        <span className="mr-2 inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
-                          صوت واقعی آماده پخش
-                        </span>
-                      ) : ep.mediaNote ? (
-                        <span className="mr-2 inline-block rounded-full bg-[#FDF2DD] px-2 py-0.5 text-[10px] font-bold text-[#8E5608]">
-                          در انتظار بارگذاری فایل اصلی
-                        </span>
-                      ) : null}
+                      {ep.summary} • راوی/مدرس: {ep.narrator}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-[#6C5E56]">
-                    {formatDurationClock(ep.durationSec)}
+                  <span className="inline-flex items-center gap-1 rounded-xl bg-[#FBF6EE] px-2.5 py-1 text-xs font-bold text-[#6C5E56]">
+                    <Clock className="h-3.5 w-3.5 text-[#E8A33D]" />
+                    <span>{formatDurationClock(ep.durationSec)}</span>
                   </span>
 
                   {canPlayFull ? (
