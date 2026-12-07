@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bgCourse" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17483A"/>
+      <stop offset="60%" stop-color="#1F5C4A"/>
+      <stop offset="100%" stop-color="#2D7660"/>
+    </linearGradient>
+    <radialGradient id="lampHalo" cx="35%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#FFE7A0" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#E8A33D" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1F5C4A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgCourse)"/>
+  <rect width="1280" height="720" fill="url(#lampHalo)"/>
+
+  <!-- Decorative Arch Frame -->
+  <rect x="44" y="38" width="1192" height="644" rx="40" fill="none" stroke="#E8A33D" stroke-width="3" opacity="0.4"/>
+
+  <!-- Sound Wave Rings -->
+  <g fill="none" stroke="#FCE8C2" opacity="0.22">
+    <circle cx="640" cy="340" r="145" stroke-width="3"/>
+    <circle cx="640" cy="340" r="220" stroke-width="2.5"/>
+    <circle cx="640" cy="340" r="300" stroke-width="2"/>
+  </g>
+
+  <!-- Cozy Wooden Table -->
+  <rect x="120" y="545" width="1040" height="44" rx="22" fill="#5A3D28"/>
+  <rect x="140" y="535" width="1000" height="22" rx="11" fill="#8C5D3C"/>
+
+  <!-- Glowing Open Storybook -->
+  <g transform="translate(360,360)">
+    <path d="M0 155 Q140 120 280 155 L280 25 Q140 -10 0 25 Z" fill="#FFFDF5" stroke="#D99838" stroke-width="6"/>
+    <path d="M560 155 Q420 120 280 155 L280 25 Q420 -10 560 25 Z" fill="#FBF2DE" stroke="#D99838" stroke-width="6"/>
+    <line x1="42" y1="62" x2="235" y2="54" stroke="#1F5C4A" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+    <line x1="42" y1="95" x2="220" y2="87" stroke="#1F5C4A" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+    <line x1="320" y1="54" x2="515" y2="62" stroke="#D99838" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+    <line x1="320" y1="87" x2="490" y2="95" stroke="#1F5C4A" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- Vintage Storyteller Microphone -->
+  <g transform="translate(592,165)">
+    <rect x="18" y="0" width="60" height="96" rx="30" fill="#E8A33D" stroke="#FFF6DC" stroke-width="5"/>
+    <line x1="22" y1="30" x2="74" y2="30" stroke="#1F5C4A" stroke-width="4"/>
+    <line x1="20" y1="48" x2="76" y2="48" stroke="#1F5C4A" stroke-width="4"/>
+    <line x1="22" y1="66" x2="74" y2="66" stroke="#1F5C4A" stroke-width="4"/>
+    <path d="M8 68 Q8 122 48 122 Q88 122 88 68" fill="none" stroke="#FFF6DC" stroke-width="6" stroke-linecap="round"/>
+    <rect x="44" y="122" width="8" height="65" fill="#FFF6DC"/>
+    <rect x="18" y="182" width="60" height="14" rx="7" fill="#E8A33D"/>
+  </g>
+
+  <!-- Cute Wise Owl & Stars -->
+  <g transform="translate(915,395)">
+    <ellipse cx="55" cy="78" rx="48" ry="60" fill="#D48B3B"/>
+    <ellipse cx="55" cy="92" rx="32" ry="38" fill="#FCE8C2"/>
+    <circle cx="38" cy="54" r="15" fill="#FFFDF9"/>
+    <circle cx="72" cy="54" r="15" fill="#FFFDF9"/>
+    <circle cx="38" cy="54" r="7" fill="#2B2420"/>
+    <circle cx="72" cy="54" r="7" fill="#2B2420"/>
+    <polygon points="55,62 47,74 63,74" fill="#E8A33D"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#FFE7A0">
+    <circle cx="280" cy="210" r="6"/>
+    <circle cx="330" cy="175" r="4"/>
+    <circle cx="960" cy="190" r="6"/>
+    <circle cx="1015" cy="245" r="4"/>
+    <circle cx="235" cy="360" r="5"/>
+  </g>
+</svg>

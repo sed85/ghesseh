@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="skyKing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#143D31"/>
+      <stop offset="52%" stop-color="#1F5C4A"/>
+      <stop offset="100%" stop-color="#E8A33D"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="72%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#FFF2C2" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#F6B94E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1F5C4A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="palaceGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE8C2"/>
+      <stop offset="100%" stop-color="#D99838"/>
+    </linearGradient>
+    <linearGradient id="turquoiseTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F8E7B"/>
+      <stop offset="100%" stop-color="#174D40"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#skyKing)"/>
+  <rect width="1280" height="720" fill="url(#sunGlow)"/>
+
+  <!-- Stars -->
+  <g fill="#FFF7DC" opacity="0.8">
+    <circle cx="150" cy="110" r="3"/>
+    <circle cx="260" cy="70" r="2.2"/>
+    <circle cx="420" cy="135" r="2.8"/>
+    <circle cx="560" cy="80" r="2"/>
+    <circle cx="1090" cy="95" r="3"/>
+    <circle cx="1180" cy="160" r="2.5"/>
+  </g>
+
+  <!-- Distant Persian Garden & Hills -->
+  <path d="M0 540 Q280 460 640 520 T1280 490 L1280 720 L0 720 Z" fill="#184C3D"/>
+  <path d="M0 600 Q360 545 780 595 T1280 565 L1280 720 L0 720 Z" fill="#11362B"/>
+
+  <!-- Persian Palace & Turquoise Domes -->
+  <g transform="translate(180,210)">
+    <!-- Side minarets -->
+    <rect x="65" y="130" width="44" height="230" rx="8" fill="#F6EBDA"/>
+    <path d="M60 135 Q87 70 114 135 Z" fill="url(#palaceGold)"/>
+    <rect x="815" y="130" width="44" height="230" rx="8" fill="#F6EBDA"/>
+    <path d="M810 135 Q837 70 864 135 Z" fill="url(#palaceGold)"/>
+
+    <!-- Main Central Dome & Iwan -->
+    <path d="M310 170 Q460 10 610 170 Z" fill="url(#turquoiseTile)" stroke="#FCE8C2" stroke-width="5"/>
+    <circle cx="460" cy="48" r="14" fill="#F5B841"/>
+    <rect x="200" y="170" width="520" height="210" rx="18" fill="#FBF6EE"/>
+    <path d="M385 380 L385 235 Q460 175 535 235 L535 380 Z" fill="#164437" stroke="#E8A33D" stroke-width="6"/>
+    <!-- Decorative side arches -->
+    <path d="M235 350 L235 255 Q275 215 315 255 L315 350 Z" fill="#236D59"/>
+    <path d="M605 350 L605 255 Q645 215 685 255 L685 350 Z" fill="#236D59"/>
+  </g>
+
+  <!-- Golden Crown & Scroll Emblem in Foreground -->
+  <g transform="translate(465,375)">
+    <!-- Unrolled parchment scroll -->
+    <rect x="45" y="95" width="260" height="145" rx="16" fill="#FFF8E7" stroke="#D99838" stroke-width="5"/>
+    <rect x="25" y="85" width="34" height="165" rx="14" fill="#E8A33D"/>
+    <rect x="291" y="85" width="34" height="165" rx="14" fill="#E8A33D"/>
+    <!-- Scroll lines -->
+    <line x1="88" y1="138" x2="262" y2="138" stroke="#1F5C4A" stroke-width="6" stroke-linecap="round"/>
+    <line x1="88" y1="168" x2="238" y2="168" stroke="#1F5C4A" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+    <line x1="88" y1="198" x2="210" y2="198" stroke="#D99838" stroke-width="6" stroke-linecap="round"/>
+    <!-- Golden Crown -->
+    <path d="M110 72 L95 20 L145 48 L175 5 L205 48 L255 20 L240 72 Z" fill="url(#palaceGold)" stroke="#FFF8E7" stroke-width="4"/>
+    <circle cx="175" cy="5" r="8" fill="#FFF2C2"/>
+    <circle cx="95" cy="20" r="7" fill="#FFF2C2"/>
+    <circle cx="255" cy="20" r="7" fill="#FFF2C2"/>
+  </g>
+
+  <!-- Warm Cypress Trees -->
+  <g fill="#123A2E">
+    <ellipse cx="120" cy="490" rx="34" ry="125"/>
+    <ellipse cx="1160" cy="485" rx="36" ry="130"/>
+  </g>
+</svg>
