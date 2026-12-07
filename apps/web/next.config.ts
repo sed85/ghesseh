@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   ...(isCapacitorExport ? { output: "export", trailingSlash: true } : {}),
   ...(basePath ? { basePath } : {}),
   images: {
-    unoptimized: true,
+    unoptimized: isCapacitorExport,
+    formats: ["image/avif", "image/webp"],
   },
 };
 

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { RefreshCw, WifiOff } from 'lucide-react';
 import { withBasePath } from '@/lib/serverConfig';
@@ -34,9 +35,12 @@ export function EmptyStateCard({
   return (
     <div className="animate-fade-up mx-auto flex max-w-lg flex-col items-center rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] px-6 py-10 text-center shadow-sm">
       <div className="mb-4 h-28 w-28 overflow-hidden rounded-full border-4 border-[#F4EBDD] bg-[#FBF6EE] p-1 shadow-inner">
-        <img
-          src={withBasePath('/images/narrator-owl.png')}
+        <Image
+          src={withBasePath('/images/narrator-owl.webp')}
           alt="راوی قصه"
+          width={160}
+          height={160}
+          sizes="112px"
           className="h-full w-full rounded-full object-cover"
         />
       </div>

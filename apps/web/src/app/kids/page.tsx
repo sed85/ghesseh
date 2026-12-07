@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Lock, Play, Sparkles, X } from 'lucide-react';
 import { usePrototype } from '@/context/PrototypeContext';
@@ -124,9 +125,14 @@ export default function KidsModePage() {
                   className={`group flex flex-col overflow-hidden rounded-[28px] border-2 p-4 text-right shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${CARD_THEMES[product.kidsCardColor]}`}
                 >
                   <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-white/70 shadow-inner">
-                    <img
+                    <Image
                       src={product.coverUrl}
                       alt={product.title}
+                      width={640}
+                      height={360}
+                      sizes="(max-width: 640px) 90vw, 480px"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute bottom-3 left-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#E8A33D] text-[#2B2420] shadow-lg transition group-hover:scale-110">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -152,9 +153,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3">
             <Link href="/" className="flex items-center gap-2.5">
               <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border border-[#E7DCCB] bg-[#FFFDF9] shadow-sm">
-                <img
-                  src={withBasePath('/images/narrator-owl.png')}
+                <Image
+                  src={withBasePath('/images/narrator-owl.webp')}
                   alt="لوگوی آوای قصه"
+                  width={88}
+                  height={88}
+                  sizes="44px"
+                  priority
                   className="h-full w-full object-cover"
                 />
               </div>

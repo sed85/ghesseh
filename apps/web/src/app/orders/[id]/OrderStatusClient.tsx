@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -51,9 +52,12 @@ export default function OrderStatusPage() {
       <section className="rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <img
+            <Image
               src={order.productCover}
               alt={order.productTitle}
+              width={256}
+              height={144}
+              sizes="128px"
               className="aspect-video w-32 rounded-2xl bg-[#F4EBDD] object-cover"
             />
             <div>
@@ -133,9 +137,12 @@ export default function OrderStatusPage() {
         <section className="rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm">
           <h2 className="font-story text-xl text-[#1F5C4A]">مشخصات فیش ارسالی</h2>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
-            <img
+            <Image
               src={order.receipt.imageUrl}
               alt="فیش واریزی"
+              width={480}
+              height={320}
+              unoptimized
               className="max-h-56 w-full rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] object-contain"
             />
             <div className="space-y-2 text-sm text-[#6C5E56]">

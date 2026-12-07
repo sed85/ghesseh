@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -34,7 +35,7 @@ const HERO_SLIDES = [
     desc: 'مجموعه کامل طه رئیسیان (@rahaakids) بدون تبلیغات و با پخش آنلاین امن؛ شامل ۱۰ قصه شنیدنی، ۱۰ فایل سخنی با والدین و فایل متنی.',
     ctaLabel: 'مشاهده بسته ده قصه (۱۰۰٬۰۰۰ تومان)',
     ctaHref: '/p/ten-stories-around-the-world',
-    image: withBasePath('/media/cover-ten-stories.jpg'),
+    image: withBasePath('/media/cover-ten-stories.webp'),
   },
   {
     badge: 'دوره آموزشی والدین و مربیان',
@@ -50,7 +51,7 @@ const HERO_SLIDES = [
     desc: 'کودک بدون تبلیغ و بدون خروج تصادفی قصه‌های خود را گوش می‌دهد و پیشرفت شنیداری هر قسمت ذخیره می‌شود.',
     ctaLabel: 'ورود به فضای کودک',
     ctaHref: '/kids',
-    image: withBasePath('/images/cover-pomegranate.png'),
+    image: withBasePath('/images/cover-pomegranate.webp'),
   },
 ];
 
@@ -118,14 +119,27 @@ export default function HomePage() {
 
           <div className="relative flex justify-center md:col-span-5">
             <div className="relative aspect-video w-full max-w-[460px] overflow-hidden rounded-3xl border-4 border-[#E8A33D]/60 bg-[#FBF6EE] shadow-2xl">
-              <img
+              <Image
                 src={slide.image}
                 alt={slide.title}
+                width={800}
+                height={450}
+                sizes="(max-width: 768px) 92vw, 460px"
+                priority
+                fetchPriority="high"
                 className="h-full w-full object-contain transition-all duration-500"
               />
             </div>
             <div className="animate-float-gentle absolute -top-3 -left-1 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#E8A33D] bg-[#FBF6EE] shadow-lg sm:left-1">
-              <img src={withBasePath('/images/narrator-owl.png')} alt="راوی قصه" className="h-full w-full object-cover" />
+              <Image
+                src={withBasePath('/images/narrator-owl.webp')}
+                alt="راوی قصه"
+                width={128}
+                height={128}
+                sizes="64px"
+                priority
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
         </div>
@@ -224,9 +238,14 @@ export default function HomePage() {
                   key={episode.id}
                   className="flex items-center gap-4 rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-3.5 shadow-sm transition hover:shadow-md"
                 >
-                  <img
+                  <Image
                     src={product.coverUrl}
                     alt={product.title}
+                    width={256}
+                    height={144}
+                    sizes="128px"
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-video w-32 shrink-0 rounded-2xl bg-[#F4EBDD] object-cover"
                   />
                   <div className="min-w-0 flex-1">
@@ -382,9 +401,14 @@ export default function HomePage() {
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="aspect-video overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#F4EBDD] shadow-sm">
-                <img
+                <Image
                   src={bundleProduct.coverUrl}
                   alt={bundleProduct.title}
+                  width={800}
+                  height={450}
+                  sizes="(max-width: 1024px) 92vw, 480px"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-contain"
                 />
               </div>
@@ -472,9 +496,14 @@ export default function HomePage() {
               key={teaser.id}
               className="flex items-center gap-4 rounded-3xl border border-dashed border-[#D6C7B2] bg-[#FFFDF9]/80 p-4"
             >
-              <img
+              <Image
                 src={teaser.coverUrl}
                 alt={teaser.title}
+                width={256}
+                height={144}
+                sizes="128px"
+                loading="lazy"
+                decoding="async"
                 className="aspect-video w-32 shrink-0 rounded-2xl object-cover opacity-95"
               />
               <div className="min-w-0 flex-1">
@@ -494,9 +523,14 @@ export default function HomePage() {
         <div className="grid items-center gap-6 md:grid-cols-12">
           <div className="flex items-center gap-4 md:col-span-7">
             <div className="h-20 w-20 shrink-0 overflow-hidden rounded-3xl border-2 border-[#E7DCCB] bg-[#FBF6EE]">
-              <img
-                src={withBasePath('/images/narrator-owl.png')}
+              <Image
+                src={withBasePath('/images/narrator-owl.webp')}
                 alt="معرفی مؤسسه آوای قصه"
+                width={160}
+                height={160}
+                sizes="80px"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   Activity,
@@ -406,9 +407,12 @@ export default function AdminDashboardPage() {
                     {/* Receipt Preview + Zoom */}
                     <div className="md:col-span-4">
                       <div className="relative overflow-hidden rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE]">
-                        <img
+                        <Image
                           src={order.receipt?.imageUrl ?? order.productCover}
                           alt={`فیش ${order.code}`}
+                          width={480}
+                          height={280}
+                          unoptimized
                           className="h-52 w-full object-cover"
                         />
                         <button
@@ -685,7 +689,15 @@ export default function AdminDashboardPage() {
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] p-4"
               >
                 <div className="flex items-center gap-3">
-                  <img src={p.coverUrl} alt={p.title} className="h-14 w-14 rounded-xl object-cover" />
+                  <Image
+                    src={p.coverUrl}
+                    alt={p.title}
+                    width={112}
+                    height={112}
+                    sizes="56px"
+                    loading="lazy"
+                    className="h-14 w-14 rounded-xl object-cover"
+                  />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-extrabold text-[#2B2420]">{p.title}</span>
@@ -857,7 +869,14 @@ export default function AdminDashboardPage() {
             >
               <X className="h-5 w-5" />
             </button>
-            <img src={zoomReceiptUrl} alt="بزرگ‌نمایی فیش" className="max-h-[85vh] rounded-2xl object-contain" />
+            <Image
+              src={zoomReceiptUrl}
+              alt="بزرگ‌نمایی فیش"
+              width={900}
+              height={700}
+              unoptimized
+              className="max-h-[85vh] w-auto rounded-2xl object-contain"
+            />
           </div>
         </div>
       ) : null}

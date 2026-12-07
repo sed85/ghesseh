@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from 'next/image';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -168,9 +169,13 @@ export default function AudioPlayerPage() {
               playback.isPlaying && isCurrentActive ? 'scale-[1.02]' : ''
             }`}
           >
-            <img
+            <Image
               src={targetProduct.coverUrl}
               alt={targetProduct.title}
+              width={800}
+              height={450}
+              sizes="(max-width: 640px) 92vw, 420px"
+              priority
               draggable={false}
               className="h-full w-full object-contain"
             />

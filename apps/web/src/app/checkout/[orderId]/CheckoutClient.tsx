@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -124,9 +125,12 @@ export default function CheckoutPage() {
       {/* Order Summary + Amount in Numbers & Persian Words */}
       <section className="rounded-3xl border border-[#E7DCCB] bg-[#FFFDF9] p-5 shadow-sm">
         <div className="flex flex-wrap items-center gap-4">
-          <img
+          <Image
             src={order.productCover}
             alt={order.productTitle}
+            width={256}
+            height={144}
+            sizes="128px"
             className="aspect-video w-32 rounded-2xl bg-[#F4EBDD] object-cover"
           />
           <div className="min-w-0 flex-1">
@@ -217,7 +221,7 @@ export default function CheckoutPage() {
           <button
             type="button"
             onClick={() => {
-              setReceiptPreview(withBasePath('/images/cover-lantern.png'));
+              setReceiptPreview(withBasePath('/images/cover-lantern.webp'));
               setReceiptFileName('sample-bank-receipt.jpg');
               setCardLast4('۴۸۱۲');
               setPaidAtLabel('۱۳:۲۵');
@@ -234,10 +238,13 @@ export default function CheckoutPage() {
         <label className="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#D6C7B2] bg-[#FBF6EE] p-6 text-center transition hover:border-[#1F5C4A]">
           {receiptPreview ? (
             <div className="space-y-3">
-              <img
+              <Image
                 src={receiptPreview}
                 alt="پیش‌نمایش فیش"
-                className="mx-auto max-h-56 rounded-2xl object-contain shadow-sm"
+                width={480}
+                height={320}
+                unoptimized
+                className="mx-auto max-h-56 w-auto rounded-2xl object-contain shadow-sm"
               />
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1F5C4A]">
                 <FileImage className="h-4 w-4" />

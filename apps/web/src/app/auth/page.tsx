@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { KeyRound, Lock, ShieldCheck, Smartphone, Sparkles } from 'lucide-react';
@@ -120,7 +121,15 @@ export default function AuthPage() {
       <div className="animate-fade-up rounded-[28px] border border-[#E7DCCB] bg-[#FFFDF9] p-6 shadow-md sm:p-8">
         <div className="flex flex-col items-center text-center">
           <div className="h-20 w-20 overflow-hidden rounded-3xl border-2 border-[#E7DCCB] bg-[#FBF6EE]">
-            <img src={withBasePath('/images/narrator-owl.png')} alt="ورود به آوای قصه" className="h-full w-full object-cover" />
+            <Image
+              src={withBasePath('/images/narrator-owl.webp')}
+              alt="ورود به آوای قصه"
+              width={160}
+              height={160}
+              sizes="80px"
+              priority
+              className="h-full w-full object-cover"
+            />
           </div>
           <h1 className="font-story mt-4 text-3xl text-[#1F5C4A]">ورود و ثبت‌نام والدین</h1>
           <p className="mt-1 text-sm text-[#6C5E56]">

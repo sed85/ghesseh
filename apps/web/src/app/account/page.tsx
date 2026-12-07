@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   Baby,
@@ -285,9 +286,14 @@ export default function AccountPage() {
               className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] p-4"
             >
               <div className="flex items-center gap-3.5">
-                <img
+                <Image
                   src={order.productCover}
                   alt={order.productTitle}
+                  width={112}
+                  height={112}
+                  sizes="56px"
+                  loading="lazy"
+                  decoding="async"
                   className="h-14 w-14 rounded-xl object-cover"
                 />
                 <div>

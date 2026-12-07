@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Pause, Play, X } from 'lucide-react';
@@ -36,9 +37,12 @@ export function StickyMiniPlayer() {
         </div>
         <div className="flex items-center gap-3 px-3.5 py-2.5">
           <Link href={`/play/${currentEpisode.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-            <img
+            <Image
               src={currentProduct.coverUrl}
               alt={currentProduct.title}
+              width={88}
+              height={88}
+              sizes="44px"
               className="h-11 w-11 shrink-0 rounded-xl object-cover ring-2 ring-white/25"
             />
             <div className="min-w-0 flex-1">

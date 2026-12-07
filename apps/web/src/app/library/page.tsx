@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { Baby, CheckCircle2, Play, Sparkles } from 'lucide-react';
 import { usePrototype } from '@/context/PrototypeContext';
@@ -98,9 +99,14 @@ export default function LibraryPage() {
               >
                 <div className="flex gap-4">
                   <Link href={`/p/${product.slug}`} className="shrink-0">
-                    <img
+                    <Image
                       src={product.coverUrl}
                       alt={product.title}
+                      width={352}
+                      height={198}
+                      sizes="(max-width: 640px) 144px, 176px"
+                      loading="lazy"
+                      decoding="async"
                       className="aspect-video w-36 rounded-2xl bg-[#F4EBDD] object-cover shadow-sm sm:w-44"
                     />
                   </Link>

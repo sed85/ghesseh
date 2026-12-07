@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -87,10 +88,14 @@ export default function ProductDetailsPage() {
         {/* 4-Image Gallery (16:9 friendly, zero cropping) */}
         <div className="no-media-save space-y-3 lg:col-span-6" onContextMenu={(e) => e.preventDefault()}>
           <div className="aspect-video overflow-hidden rounded-3xl border border-[#E7DCCB] bg-[#F4EBDD]">
-            <img
+            <Image
               src={activeImage}
               alt={product.title}
-              draggable={false}
+              width={800}
+              height={450}
+              sizes="(max-width: 1024px) 94vw, 560px"
+              priority
+              fetchPriority="high"
               className="h-full w-full object-contain transition duration-300"
             />
           </div>
@@ -107,7 +112,16 @@ export default function ProductDetailsPage() {
                       : 'border-transparent opacity-75 hover:opacity-100'
                   }`}
                 >
-                  <img src={url} alt={`تصویر ${toPersianDigits(idx + 1)}`} className="h-full w-full object-contain" />
+                  <Image
+                    src={url}
+                    alt={`تصویر ${toPersianDigits(idx + 1)}`}
+                    width={240}
+                    height={135}
+                    sizes="140px"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
                 </button>
               ))}
             </div>
