@@ -94,22 +94,24 @@ export default function ProductDetailsPage() {
               className="h-full w-full object-contain transition duration-300"
             />
           </div>
-          <div className="grid grid-cols-4 gap-2.5">
-            {product.galleryUrls.slice(0, 4).map((url, idx) => (
-              <button
-                key={`${url}-${idx}`}
-                type="button"
-                onClick={() => setSelectedImageIdx(idx)}
-                className={`aspect-video overflow-hidden rounded-2xl border-2 bg-[#F4EBDD] transition ${
-                  idx === selectedImageIdx
-                    ? 'border-[#1F5C4A] ring-2 ring-[#E8A33D]/50'
-                    : 'border-transparent opacity-75 hover:opacity-100'
-                }`}
-              >
-                <img src={url} alt={`تصویر ${toPersianDigits(idx + 1)}`} className="h-full w-full object-contain" />
-              </button>
-            ))}
-          </div>
+          {product.galleryUrls.length > 1 ? (
+            <div className="grid grid-cols-4 gap-2.5">
+              {product.galleryUrls.slice(0, 4).map((url, idx) => (
+                <button
+                  key={`${url}-${idx}`}
+                  type="button"
+                  onClick={() => setSelectedImageIdx(idx)}
+                  className={`aspect-video overflow-hidden rounded-2xl border-2 bg-[#F4EBDD] transition ${
+                    idx === selectedImageIdx
+                      ? 'border-[#1F5C4A] ring-2 ring-[#E8A33D]/50'
+                      : 'border-transparent opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <img src={url} alt={`تصویر ${toPersianDigits(idx + 1)}`} className="h-full w-full object-contain" />
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         {/* Info & Main Purchase/Play CTA */}
@@ -165,7 +167,15 @@ export default function ProductDetailsPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="text-xs font-bold text-[#6C5E56]">
-                  {product.isFree ? 'هدیه رایگان' : owned ? 'وضعیت دسترسی' : 'قیمت پک کامل (دسترسی دائمی)'}
+                  {product.isFree
+                    ? 'هدیه رایگان'
+                    : owned
+                      ? 'وضعیت دسترسی'
+                      : product.category === 'courses'
+                        ? 'قیمت دوره کامل (دسترسی دائمی)'
+                        : product.category === 'stories'
+                          ? 'قیمت این قصه (دسترسی دائمی)'
+                          : 'قیمت پک کامل (دسترسی دائمی)'}
                 </div>
                 <div className="mt-1 flex items-baseline gap-2.5">
                   <span className="text-2xl font-extrabold text-[#1F5C4A]">
@@ -213,7 +223,13 @@ export default function ProductDetailsPage() {
                     className="inline-flex min-h-[56px] items-center gap-2 rounded-2xl bg-[#E8A33D] px-7 py-3 text-base font-extrabold text-[#2B2420] shadow-md transition hover:bg-[#d8942e]"
                   >
                     <ShoppingBag className="h-5 w-5" />
-                    <span>خرید پک قصه</span>
+                    <span>
+                      {product.category === 'courses'
+                        ? 'خرید دوره آموزشی'
+                        : product.category === 'stories'
+                          ? 'خرید این قصه'
+                          : 'خرید پک قصه'}
+                    </span>
                   </button>
                 )}
 
@@ -371,7 +387,9 @@ export default function ProductDetailsPage() {
                       className="inline-flex min-h-[48px] items-center gap-1.5 rounded-2xl border border-[#E7DCCB] bg-[#FBF6EE] px-4 py-2 text-sm font-bold text-[#6C5E56] transition hover:border-[#E8A33D] hover:text-[#2B2420]"
                     >
                       <Lock className="h-4 w-4" />
-                      <span>قفل — خرید پک</span>
+                      <span>
+                        {product.category === 'courses' ? 'قفل — خرید دوره' : 'قفل — خرید'}
+                      </span>
                     </button>
                   )}
                 </div>

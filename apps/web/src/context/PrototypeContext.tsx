@@ -431,7 +431,7 @@ export function PrototypeProvider({ children }: { children: React.ReactNode }) {
       const previewOnly = options?.previewOnly ?? (!owned && episode.isPreview);
 
       if (!owned && !episode.isPreview) {
-        showToast('برای شنیدن این قسمت ابتدا باید پک قصه را تهیه کنید.', 'warning');
+        showToast('برای شنیدن این قسمت ابتدا باید این دوره یا بسته را تهیه کنید.', 'warning');
         return;
       }
 

@@ -89,7 +89,7 @@ export default function AudioPlayerPage() {
       <div className="mx-auto max-w-xl px-4 py-12">
         <EmptyStateCard
           title="این قسمت قفل است"
-          description={`برای شنیدن «${targetEpisode.title}» لازم است ابتدا پک «${targetProduct.title}» را تهیه کنید.`}
+          description={`برای شنیدن «${targetEpisode.title}» لازم است ابتدا «${targetProduct.title}» را تهیه کنید.`}
           ctaLabel="مشاهده صفحه محصول"
           ctaHref={`/p/${targetProduct.slug}`}
         />
@@ -334,7 +334,9 @@ export default function AudioPlayerPage() {
 
         {/* Pack Playlist */}
         <div className="rounded-3xl bg-white/10 p-5 backdrop-blur-md">
-          <h2 className="font-story text-xl text-white">لیست قصه‌های این پک</h2>
+          <h2 className="font-story text-xl text-white">
+            {targetProduct.category === 'courses' ? 'لیست قسمت‌های این دوره' : 'لیست قصه‌های این پک'}
+          </h2>
           <div className="mt-3 space-y-2">
             {targetProduct.episodes.map((ep) => {
               const locked = !owned && !ep.isPreview;

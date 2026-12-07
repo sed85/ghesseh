@@ -66,7 +66,7 @@ export default function HomePage() {
       ? singleStories
       : singleStories.filter((p) => p.topic === selectedTopic);
   const bundleProduct = products.find((p) => p.category === 'bundle');
-  const courseProducts = products.filter((p) => p.category === 'courses' || p.isFree);
+  const courseProducts = products.filter((p) => p.category === 'courses');
   const freeStories = products.filter((p) => p.isFree);
 
   // Build continue listening items for authenticated users
